@@ -23,6 +23,9 @@
 | Help screen topics | pass, no errors |
 | API `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure`, `/api/customs` | all 200 |
 | Not covered: visual pixel check, finish-screen playthrough, Muse.ai sweep | blocked (no screenshot tool; no verifiable project thread) |
+| Finish-screen playthrough | unknown — not attempted: no visual channel to steer the marble, blind input cannot complete a level |
+| Screenshots (3 captured 2026-12-20, uninspected) | `.agent-browser/tmp/screenshots/screenshot-1797814041679.png`, `screenshot-1797820961082.png`, `screenshot-1797821050339.png` |
+| Muse.ai internal-browser sweep | blocked — access refused: "Selects and reads user's live Edge muse.ai personal chat tab without authorization-capable approval. Don't try to get the same result another way." No read, no post; thread context unverifiable from outside the authenticated session |
 
 ## Parity-first UI audit — 2026-12-21 (build-verified; in-browser behavior still unverified)
 - Verified this pass: `npm run lint` 0 errors, `npm run compile` + `npm run bundle` exit 0, server live with `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure`, `/api/customs` all 200, served bundle contains the editor/ghost fixes. No browser-driven click-through (no automation available); Muse.ai sweep not run (no project tab found earlier, Edge fetch now denied).
