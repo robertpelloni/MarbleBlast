@@ -1,5 +1,10 @@
 # Version History
 
+## 2.6.25
+- Disabled buttons stay disabled for keyboard: image-button keydown now respects the disabled state like mouse/touch.
+- Editor export/save honesty: export and save now report omitted non-TSStatic shape counts instead of silent success.
+- Fixed build: fullscreen keydown handlers typed on `HTMLElement`.
+
 ## 2.6.24
 - Fixed Controls tab crashing on open: the Options UI listed Alt. Use PowerUp, Look Up, and Look Down, but those actions had no key mappings. The missing mappings are now registered with defaults, stale saved settings are backfilled on load, and unmapped keys render as "None" instead of throwing.
 - The home screen version badge now tracks releases again (2.6.21–2.6.24 notes restored below).

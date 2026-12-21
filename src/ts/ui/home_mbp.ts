@@ -30,7 +30,18 @@ export class MbpHomeScreen extends HomeScreen {
 	constructor(menu: Menu) {
 		super(menu);
 
-		this.onlineButton = document.querySelector('#mbp-home-online'); // Doesn't do anything yet :)
+		this.onlineButton = document.querySelector('#mbp-home-online') as HTMLImageElement;
+		// Honest dead-button fix (UNVERIFIED behavior): Online has no backend yet, so explain instead of silent no-op. Labels stay HTML-owned.
+		if (this.onlineButton.tabIndex < 0) this.onlineButton.tabIndex = 0;
+		if (!this.onlineButton.hasAttribute('role')) this.onlineButton.setAttribute('role', 'button');
+		const onlineUnavailable = () => state.menu.showAlertPopup('Online', 'Online play is not available yet.');
+		this.onlineButton.addEventListener('click', onlineUnavailable);
+		this.onlineButton.addEventListener('keydown', (e: KeyboardEvent) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				onlineUnavailable();
+			}
+		});
 	}
 
 	show() {

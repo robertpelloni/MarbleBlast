@@ -44,6 +44,7 @@ window.addEventListener('mousedown', (e) => {
 			if (state.level) {
 				if (key === 'jump' && isPressedOnce(key)) state.level.jumpQueued = true;
 				if (key === 'use' && isPressedOnce(key)) state.level.useQueued = true;
+				if (key === 'use2' && isPressedOnce(key)) state.level.useQueued2 = true;
 				if (key === 'blast' && isPressedOnce(key)) state.level.blastQueued = true;
 			}
 		}
@@ -77,6 +78,7 @@ window.addEventListener('keydown', (e) => {
 		if (state.level) {
 			if (key === 'jump' && isPressedOnce(key)) state.level.jumpQueued = true;
 			if (key === 'use' && isPressedOnce(key)) state.level.useQueued = true;
+			if (key === 'use2' && isPressedOnce(key)) state.level.useQueued2 = true;
 		}
 	}
 });
@@ -115,6 +117,9 @@ const gameButtons = {
 	right: [] as string[],
 	jump: [] as string[],
 	use: [] as string[],
+	use2: [] as string[],
+	lookUp: [] as string[],
+	lookDown: [] as string[],
 	cameraUp: [] as string[],
 	cameraDown: [] as string[],
 	cameraLeft: [] as string[],
@@ -133,6 +138,9 @@ const pressedSinceFlag = {
 	right: false,
 	jump: false,
 	use: false,
+	use2: false,
+	lookUp: false,
+	lookDown: false,
 	cameraUp: false,
 	cameraDown: false,
 	cameraLeft: false,
@@ -270,7 +278,8 @@ const updateGamepadInput = () => {
 			let signStr = cleanVal < 0 ? 'Negative' : 'Positive';
 			let possibleMatches = [
 				'up' + signStr, 'down' + signStr, 'left' + signStr, 'right' + signStr,
-				'jump' + signStr, 'use' + signStr, 'blast' + signStr,
+				'jump' + signStr, 'use' + signStr, 'use2' + signStr, 'blast' + signStr,
+				'lookUp' + signStr, 'lookDown' + signStr,
 				'cameraUp' + signStr, 'cameraDown' + signStr, 'cameraLeft' + signStr, 'cameraRight' + signStr
 			];
 
@@ -523,6 +532,25 @@ window.addEventListener('dragover', (e) => {
 	e.preventDefault();
 });
 
+async function askDropLogicalPath(fileName: string, defaultPath: string): Promise<string | null> {
+	try {
+		if (!state?.menu?.showAlertPopup) return defaultPath;
+		let wrapper = document.createElement('div');
+		let input = document.createElement('input');
+		input.type = 'text';
+		input.value = defaultPath;
+		input.style.width = '90%';
+		input.setAttribute('aria-label', 'Logical path for ' + fileName);
+		wrapper.appendChild(input);
+		setTimeout(() => input.focus(), 50);
+		await state.menu.showAlertPopup('Import Asset', `Enter the logical path for ${fileName}:`, wrapper);
+		let value = input.value.trim();
+		return value ? value : null;
+	} catch {
+		return defaultPath;
+	}
+}
+
 window.addEventListener('drop', async (e) => {
 	e.preventDefault();
 	if (!e.dataTransfer?.files.length) return;
@@ -549,7 +577,7 @@ window.addEventListener('drop', async (e) => {
 			else if (name.endsWith('.dts') || name.endsWith('.dif')) defaultDir = "data/shapes/custom/";
 			else if (name.endsWith('.png') || name.endsWith('.jpg') || name.endsWith('.jpeg')) defaultDir = "data/shapes/custom/";
 
-			let logicalPath = prompt(`Enter the logical path for ${file.name}:`, defaultDir + file.name);
+			let logicalPath = await askDropLogicalPath(file.name, defaultDir + file.name);
 			if (logicalPath) {
 				await StorageManager.databasePut('keyvalue', file, 'custom_asset_' + logicalPath);
 				importedAssets.push(logicalPath);

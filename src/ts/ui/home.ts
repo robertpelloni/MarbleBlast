@@ -57,8 +57,17 @@ export abstract class HomeScreen {
 			this.changelogContainer.classList.add('hidden');
 		});
 
-		this.div.querySelector('.modification-switcher').addEventListener('click', () => {
-			setMenu((state.modification === 'gold')? 'platinum' : 'gold');
+		const switcher = this.div.querySelector('.modification-switcher') as HTMLImageElement;
+		// Keyboard parity (UNVERIFIED behavior): switcher was mouse-only; labels stay HTML-owned.
+		if (switcher.tabIndex < 0) switcher.tabIndex = 0;
+		if (!switcher.hasAttribute('role')) switcher.setAttribute('role', 'button');
+		const switchModification = () => setMenu((state.modification === 'gold')? 'platinum' : 'gold');
+		switcher.addEventListener('click', switchModification);
+		switcher.addEventListener('keydown', (e: KeyboardEvent) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				switchModification();
+			}
 		});
 	}
 

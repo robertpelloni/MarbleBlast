@@ -64,7 +64,9 @@
       let misStr = serializeMission();
       await StorageManager.databasePut('keyvalue', misStr, 'editorLevel_' + name);
       loadLevels();
-      state.menu.showAlertPopup("Level Editor", "Saved level to local storage!");
+      let omission = misStr.match(/(\d+) non-TSStatic shape\(s\) omitted/);
+      if (omission) state.menu.showAlertPopup("Level Editor", "Saved with " + omission[1] + " non-TSStatic shape(s) omitted (TSStatic-only saver).");
+      else state.menu.showAlertPopup("Level Editor", "Saved level to local storage!");
     }
   }
 
@@ -126,6 +128,9 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    let omission = misContent.match(/(\d+) non-TSStatic shape\(s\) omitted/);
+    if (omission) state.menu.showAlertPopup("Level Editor", "Exported with " + omission[1] + " non-TSStatic shape(s) omitted (TSStatic-only exporter).");
+    else state.menu.showAlertPopup("Level Editor", "Exported .mis successfully.");
   }
 
 
@@ -176,11 +181,11 @@
 </style>
 
 {#if visible}
-<div class="editor-container" title="Click empty level space to raycast-select an object" on:click={(e) => dispatch('clickRaycast', e)}    on:keydown={(e) => { if(e.key === 'Enter') dispatch('clickRaycast', e) }}>
+<div class="editor-container" title="Level editor — object picking is not available yet; placement and export below still work" on:click={(e) => dispatch('clickRaycast', e)}    on:keydown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dispatch('clickRaycast', e); } }}>
   <h1 class="header" on:click|stopPropagation role="presentation" tabindex="-1">Level Editor (WIP)</h1>
-  <p class="header-hint" on:click|stopPropagation role="note">Click a placed object to select it. Use the panels below — every button shows what it does.</p>
+  <p class="header-hint" on:click|stopPropagation role="note">Object picking needs the custom-renderer raycaster and is not available yet. Placement and export below still work.</p>
 
-  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close editor and return home" role="button" tabindex="0" class="home-btn" on:click|stopPropagation={hideEditor}    on:keydown={(e) => { if(e.key === 'Enter') hideEditor() }} />
+  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close editor and return home" role="button" tabindex="0" class="home-btn" on:click|stopPropagation={hideEditor}    on:keydown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideEditor(); } }} />
 
   <div class="tools-panel" on:click|stopPropagation role="region" aria-label="Saved levels and imports" tabindex="-1">
     <h3>Saved Levels</h3>

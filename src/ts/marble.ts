@@ -430,10 +430,11 @@ export class Marble {
 
 		if (this.level.finishTime) this.body.linearVelocity.multiplyScalar(0.9);
 
-		if (allowUserInput && this.level.heldPowerUp && (isPressed('use') || this.level.useQueued) && getPressedFlag('use')) {
+		if (allowUserInput && this.level.heldPowerUp && ((isPressed('use') || this.level.useQueued) && getPressedFlag('use') || (isPressed('use2') || this.level.useQueued2) && getPressedFlag('use2'))) {
 			this.level.replay.recordUsePowerUp(this.level.heldPowerUp);
 			this.level.heldPowerUp.use(0);
 			this.level.useQueued = false;
+			this.level.useQueued2 = false;
 		}
 		if (allowUserInput && (isPressed('blast') || this.level.blastQueued) && getPressedFlag('blast')) {
 			this.useBlast();

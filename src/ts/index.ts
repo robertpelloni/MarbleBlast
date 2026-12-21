@@ -83,7 +83,7 @@ const init = async () => {
 
 	if (Util.isInFullscreen() || Util.isTouchDevice) {
 		// No need to tell them to enter fullscreen if they're already in it
-		startGameDialog.children[0].textContent = 'Click anywhere to start';
+		startGameDialog.children[0].textContent = 'Click anywhere or press Enter to start';
 		startGameDialog.children[1].textContent = '';
 	} else {
 		startGameDialog.children[0].textContent = `Press ${Util.isMac()? '^⌘F' : 'F11'} to start in fullscreen mode`;
@@ -101,6 +101,11 @@ const init = async () => {
 	window.addEventListener('keydown', (e) => {
 		if (started) return;
 		if (e.code === 'F11' && !Util.isInFullscreen()) start();
+		// Keyboard parity (UNVERIFIED behavior): any click/pointer starts the game, so Enter/Space do too (F11 alone left keyboard-only windowed users with no key).
+		else if (e.code === 'Enter' || e.code === 'Space') {
+			e.preventDefault();
+			start();
+		}
 	});
 };
 window.onload = init;

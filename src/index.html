@@ -44,18 +44,18 @@
 		<canvas id="main-canvas" class="hidden"></canvas>
 		<canvas id="decoy-canvas" width="1" height="1"></canvas>
 
-		<div id="loading-message">Loading...</div>
-		<div id="loading-detail">Loading core...</div>
-		<div id="switching-message" class="hidden">Switching...</div>
-		<div id="start-game-dialog" style="display: none;">
+		<div id="loading-message" role="status" aria-live="polite">Loading...</div>
+		<div id="loading-detail" role="status" aria-live="polite">Loading core...</div>
+		<div id="switching-message" class="hidden" role="status" aria-live="polite">Switching...</div>
+		<div id="start-game-dialog" style="display: none;" role="alertdialog" aria-label="Start game">
 			<div style="font-size: 24px;"></div>
-			<div style="font-size: 16px; opacity: 0.5;">Alternatively, click anywhere to continue in windowed mode</div>
+			<div style="font-size: 16px; opacity: 0.5;">Alternatively, click anywhere or press Enter to continue in windowed mode</div>
 		</div>
 		<div id="fullscreen-enforcer" class="hidden">
 			Tap to enter fullscreen<br><span style="opacity: 0.5; font-size: 18px;">(recommended for touch devices)</span>
-			<img src="./assets/svg/close_white_24dp.svg">
+			<img src="./assets/svg/close_white_24dp.svg" alt="Dismiss fullscreen reminder" title="Dismiss fullscreen reminder" aria-label="Dismiss fullscreen reminder">
 		</div>
-		<img src="./assets/svg/fullscreen_white_24dp.svg" id="enter-fullscreen" class="hidden">
+		<img src="./assets/svg/fullscreen_white_24dp.svg" id="enter-fullscreen" class="hidden" alt="Enter fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen">
 		<div id="popup-container" style="display: none;"></div>
 
 		<div id="game-ui" class="hidden">
@@ -68,26 +68,26 @@
 				</div>
 				<div id="camera-area"></div>
 				<div id="action-buttons">
-					<img src="./assets/img/up-arrow.png" id="jump-button" class="touch-button">
-					<img src="./assets/img/energy.png" id="use-button" class="touch-button">
-					<img src="./assets/img/explosion.png" id="blast-button" class="touch-button">
+					<img src="./assets/img/up-arrow.png" id="jump-button" class="touch-button" alt="Jump" title="Jump (touch)" aria-label="Jump (touch)">
+					<img src="./assets/img/energy.png" id="use-button" class="touch-button" alt="Use power-up" title="Use power-up (touch)" aria-label="Use power-up (touch)">
+					<img src="./assets/img/explosion.png" id="blast-button" class="touch-button" alt="Blast" title="Blast (touch)" aria-label="Blast (touch)">
 				</div>
-				<img src="./assets/img/pause-button.png" id="pause-button" class="touch-button">
-				<div class="touch-button" id="restart-button"><img src="./assets/img/refresh.png"></div>
-				<img src="./assets/img/video-camera.png" id="free-look-button" class="touch-button">
+				<img src="./assets/img/pause-button.png" id="pause-button" class="touch-button" alt="Pause" title="Pause (touch)" aria-label="Pause (touch)">
+				<div class="touch-button" id="restart-button" role="button" title="Restart level (touch)" aria-label="Restart level (touch)"><img src="./assets/img/refresh.png" alt="Restart level"></div>
+				<img src="./assets/img/video-camera.png" id="free-look-button" class="touch-button" alt="Free look" title="Free look (touch)" aria-label="Free look (touch)">
 			</div>
 			<div id="fps-meter">
-				<img src="./assets/ui_mbp/game/transparency_fps-flipped.png" id="fps-meter-background">
+				<img src="./assets/ui_mbp/game/transparency_fps-flipped.png" id="fps-meter-background" alt="" aria-hidden="true">
 				<div id="fps-meter-value">FPS: -</div>
 			</div>
 
 			<div id="pause-screen" class="hidden">
 				<img src="./assets/ui/common/dialog.png">
 				<p>Exit from this Level?</p>
-				<img id="pause-yes">
-				<img id="pause-no">
-				<img id="pause-restart">
-				<img src="./assets/img/round_videocam_black_18dp.png" id="pause-replay" title="Click to view replay up until this point, Alt-Click to download it">
+				<img id="pause-yes" alt="Yes, exit level" title="Yes, exit level" aria-label="Yes, exit level">
+				<img id="pause-no" alt="No, resume level" title="No, resume level" aria-label="No, resume level">
+				<img id="pause-restart" alt="Restart level" title="Restart level" aria-label="Restart level">
+				<img src="./assets/img/round_videocam_black_18dp.png" id="pause-replay" alt="View replay so far" title="Click to view replay up until this point, Alt-Click to download it" aria-label="Click to view replay up until this point, Alt-Click to download it">
 			</div>
 
 			<div id="mbp-pause-screen" class="hidden">
@@ -95,21 +95,21 @@
 				<div class="_center">
 					<img src="./assets/ui_mbp/play/window.png">
 					<p>Exit from this Level?</p>
-					<img id="mbp-pause-yes">
-					<img id="mbp-pause-no">
-					<img id="mbp-pause-restart">
-					<img id="mbp-pause-replay" title="Click to view replay up until this point, Alt-Click to download it">
+					<img id="mbp-pause-yes" alt="Yes, exit level" title="Yes, exit level" aria-label="Yes, exit level">
+					<img id="mbp-pause-no" alt="No, resume level" title="No, resume level" aria-label="No, resume level">
+					<img id="mbp-pause-restart" alt="Restart level" title="Restart level" aria-label="Restart level">
+					<img id="mbp-pause-replay" alt="View replay so far" title="Click to view replay up until this point, Alt-Click to download it" aria-label="Click to view replay up until this point, Alt-Click to download it">
 				</div>
-				<img src="./assets/ui_mbp/jukebox/jb_pausemenu_n.png" id="mbp-pause-jukebox">
+				<img src="./assets/ui_mbp/jukebox/jb_pausemenu_n.png" id="mbp-pause-jukebox" alt="Open jukebox" title="Open jukebox" aria-label="Open jukebox">
 
 				<div id="jukebox" class="hidden">
 					<img src="./assets/ui_mbp/jukebox/window.png">
-					<div id="jukebox-songs"></div>
-					<p id="jukebox-text"></p>
-					<img id="jukebox-close">
-					<img id="jukebox-prev">
-					<img id="jukebox-play">
-					<img id="jukebox-next">
+					<div id="jukebox-songs" role="group" aria-label="Jukebox songs"></div>
+					<p id="jukebox-text" role="status" aria-live="polite"></p>
+					<img id="jukebox-close" alt="Close jukebox" title="Close jukebox" aria-label="Close jukebox">
+					<img id="jukebox-prev" alt="Previous song" title="Previous song" aria-label="Previous song">
+					<img id="jukebox-play" alt="Play or pause song" title="Play or pause song" aria-label="Play or pause song">
+					<img id="jukebox-next" alt="Next song" title="Next song" aria-label="Next song">
 				</div>
 			</div>
 
@@ -143,17 +143,17 @@
 					<p></p>
 				</div>
 				<div id="finish-best-times" style="clear: both; position: relative;"></div>
-				<img id="finish-replay">
-				<img id="finish-continue">
-				<img src="./assets/img/round_videocam_black_18dp.png" id="finish-view-replay" title="Click to view replay, Alt-Click to download it">
+				<img id="finish-replay" alt="Replay this level" title="Replay this level" aria-label="Replay this level">
+				<img id="finish-continue" alt="Continue to level select" title="Continue to level select" aria-label="Continue to level select">
+				<img src="./assets/img/round_videocam_black_18dp.png" id="finish-view-replay" alt="View replay" title="Click to view replay, Alt-Click to download it" aria-label="Click to view replay, Alt-Click to download it">
 			</div>
 			<div id="name-entry-screen" class="hidden">
 				<img src="./assets/ui/common/dialog.png">
 				<p>Congratulations!</p>
 				<p></p>
 				<img src="./assets/ui/common/window.png" id="name-entry-input-background">
-				<input type="text" id="name-entry-input" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false">
-				<img id="name-entry-confirm">
+				<input type="text" id="name-entry-input" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Enter your leaderboard name, 2 to 16 characters" title="Enter your leaderboard name, 2 to 16 characters" placeholder="Your name">
+				<img id="name-entry-confirm" alt="Submit name to leaderboard" title="Submit name to leaderboard" aria-label="Submit name to leaderboard">
 			</div>
 
 			<div id="mbp-finish-screen" class="hidden">
@@ -163,19 +163,19 @@
 				<div id="mbp-finish-time-rows"></div>
 				<p id="mbp-finish-screen-top-times-heading">Top 5 Times:</p>
 				<div id="mbp-finish-screen-top-times"></div>
-				<img id="mbp-finish-replay">
-				<img id="mbp-finish-continue">
-				<img id="mbp-finish-next-level-image">
-				<img id="mbp-finish-next-level">
-				<img id="mbp-finish-view-replay" title="Click to view replay, Alt-Click to download it">
+				<img id="mbp-finish-replay" alt="Replay this level" title="Replay this level" aria-label="Replay this level">
+				<img id="mbp-finish-continue" alt="Continue to level select" title="Continue to level select" aria-label="Continue to level select">
+				<img id="mbp-finish-next-level-image" alt="" aria-hidden="true">
+				<img id="mbp-finish-next-level" alt="Play next level" title="Play next level" aria-label="Play next level">
+				<img id="mbp-finish-view-replay" alt="View replay" title="Click to view replay, Alt-Click to download it" aria-label="Click to view replay, Alt-Click to download it">
 			</div>
 			<div id="mbp-name-entry-screen" class="hidden">
 				<img src="./assets/ui_mbp/endgame/enternamebox.png">
 				<p>Well Done!</p>
 				<p></p>
 				<img src="./assets/ui_mbp/endgame/window.png" id="mbp-name-entry-input-background">
-				<input type="text" id="mbp-name-entry-input" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false">
-				<img id="mbp-name-entry-confirm">
+				<input type="text" id="mbp-name-entry-input" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Enter your leaderboard name, 2 to 16 characters" title="Enter your leaderboard name, 2 to 16 characters" placeholder="Your name">
+				<img id="mbp-name-entry-confirm" alt="Submit name to leaderboard" title="Submit name to leaderboard" aria-label="Submit name to leaderboard">
 			</div>
 		</div>
 
@@ -186,41 +186,41 @@
 
 			<div id="mbp-home-screen" class="hidden">
 				<div class="_inner">
-					<img id="mbp-home-quit">
-					<img id="mbp-home-options">
-					<img src="./assets/ui_mbp/menu/online_i.png" id="mbp-home-online">
-					<img id="mbp-home-play">
-					<img id="mbp-show-changelog">
-					<img id="mbp-home-help">
+					<img id="mbp-home-quit" alt="Exit" title="Exit only closes the installed app version" aria-label="Exit only closes the installed app version">
+					<img id="mbp-home-options" alt="Options" title="Options" aria-label="Options">
+					<img src="./assets/ui_mbp/menu/online_i.png" id="mbp-home-online" alt="Online (not available yet)" title="Online is not available yet" aria-label="Online is not available yet">
+					<img id="mbp-home-play" alt="Play" title="Play" aria-label="Play">
+					<img id="mbp-show-changelog" alt="Show changelog" title="Show changelog" aria-label="Show changelog">
+					<img id="mbp-home-help" alt="Help" title="Help" aria-label="Help">
 					<p style="position: absolute; bottom: -55px; left: 236px; transform: translateX(-50%); font-family: MarkerFelt; white-space: nowrap; text-align: center; font-size: 22px; background: #f43f5e; padding: 3px 20px; border-radius: 12px;">Check out the new <a href="https://www.youtube.com/watch?v=0er53mgNRaI" target="_blank">Ultra Levels World Record Rampage</a>!</p>
 				</div>
 				<img src="./assets/ui_mbp/menu/mbp.png" id="mbp-logo">
-				<img src="./assets/img/marble-blast-gold-logo.png" class="modification-switcher" title="Switch to Marble Blast Gold">
+				<img src="./assets/img/marble-blast-gold-logo.png" class="modification-switcher" title="Switch to Marble Blast Gold" alt="Switch to Marble Blast Gold" aria-label="Switch to Marble Blast Gold">
 			</div>
 
 			<div id="mbp-changelog" class="hidden">
 				<div class="_click-preventer"></div>
 				<img src="./assets/ui_mbp/motd/messagewindow.png">
 				<div id="mbp-changelog-content"></div>
-				<img id="mbp-changelog-back">
+				<img id="mbp-changelog-back" alt="Back" title="Back" aria-label="Back">
 			</div>
 
 			<div id="mbp-level-select" class="hidden">
 				<img src="./assets/ui_mbp/play/window.png" style="pointer-events: none; display: block;">
-				<img id="mbp-level-select-home-button">
-				<img id="mbp-level-select-view-toggle" title="Show scores">
-				<img id="mbp-load-replay-button" title="Load replay from file (Shift-Click to render replay to video, Alt-Shift-Click to render compilation)">
-				<img id="mbp-shuffle-button" title="Go to random level">
-				<img id="mbp-level-select-prev">
-				<img id="mbp-level-select-play">
-				<img id="mbp-level-select-next">
+				<img id="mbp-level-select-home-button" alt="Back to home" title="Back to home" aria-label="Back to home">
+				<img id="mbp-level-select-view-toggle" alt="Show scores" title="Show scores" aria-label="Show scores">
+				<img id="mbp-load-replay-button" alt="Load replay from file" title="Load replay from file (Shift-Click to render replay to video, Alt-Shift-Click to render compilation)" aria-label="Load replay from file (Shift-Click to render replay to video, Alt-Shift-Click to render compilation)">
+				<img id="mbp-shuffle-button" alt="Go to random level" title="Go to random level" aria-label="Go to random level">
+				<img id="mbp-level-select-prev" alt="Previous level" title="Previous level" aria-label="Previous level">
+				<img id="mbp-level-select-play" alt="Play selected level" title="Play selected level" aria-label="Play selected level">
+				<img id="mbp-level-select-next" alt="Next level" title="Next level" aria-label="Next level">
 
-				<img id="mbp-level-image">
+				<img id="mbp-level-image" alt="Level preview" title="Level preview">
 				<img src="./assets/ui_mbp/play/levelframe.png" id="mbp-level-select-frame">
-				<img id="mbp-level-select-egg" class="hidden">
+				<img id="mbp-level-select-egg" class="hidden" alt="Easter egg" title="Easter egg">
 				<div id="mbp-search-bar"></div>
-				<input id="mbp-search-input" maxlength="40" placeholder="Search levels" autocomplete="off" autocorrect="off" spellcheck="false">
-				<img id="mbp-sort-icon" src="./assets/svg/event_FILL0_wght400_GRAD0_opsz24.svg" title="Toggle sort">
+				<input id="mbp-search-input" maxlength="40" placeholder="Search levels" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search levels" title="Search levels">
+				<img id="mbp-sort-icon" src="./assets/svg/event_FILL0_wght400_GRAD0_opsz24.svg" alt="Toggle sort" title="Toggle sort" aria-label="Toggle sort">
 
 				<div id="mbp-difficulty-selector">
 					<img id="mbp-difficulty-selector-collapsed">
@@ -307,15 +307,15 @@
 			<div id="home-screen" class="hidden">
 				<div class="_inner">
 					<img src="./assets/ui/home/homegui.png">
-					<img id="home-play">
-					<img id="home-help">
-					<img id="home-options">
-					<img src="./assets/ui/home/exit_n.png" id="home-exit">
+					<img id="home-play" alt="Play" title="Play" aria-label="Play">
+					<img id="home-help" alt="Help" title="Help" aria-label="Help">
+					<img id="home-options" alt="Options" title="Options" aria-label="Options">
+					<img src="./assets/ui/home/exit_n.png" id="home-exit" alt="Exit" title="Exit only closes the installed app version" aria-label="Exit only closes the installed app version">
 					<p style="position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%); font-family: DomCasualRegular; white-space: nowrap; text-align: center; font-size: 22px; background: #f43f5e; padding: 3px 20px; border-radius: 12px;">Check out the new <a href="https://www.youtube.com/watch?v=0er53mgNRaI" target="_blank">Ultra Levels World Record Rampage</a>!</p>
 				</div>
-				<img id="show-changelog">
+				<img id="show-changelog" alt="Show changelog" title="Show changelog" aria-label="Show changelog">
 				<div id="show-changelog-text">Changelog</div>
-				<img src="./assets/img/mbp.png" class="modification-switcher" title="Switch to Marble Blast Platinum">
+				<img src="./assets/img/mbp.png" class="modification-switcher" title="Switch to Marble Blast Platinum" alt="Switch to Marble Blast Platinum" aria-label="Switch to Marble Blast Platinum">
 			</div>
 
 			<div id="changelog" class="hidden">
@@ -323,15 +323,15 @@
 				<div>
 					<div id="changelog-content"></div>
 				</div>
-				<img id="changelog-back">
+				<img id="changelog-back" alt="Back" title="Back" aria-label="Back">
 			</div>
 
 			<div id="level-select" class="hidden">
 				<img src="./assets/ui/play/playgui.png" style="pointer-events: none; display: block;">
-				<img src="./assets/ui/play/tab_begin.png" id="tab-beginner">
-				<img src="./assets/ui/play/tab_inter.png" id="tab-intermediate">
-				<img src="./assets/ui/play/tab_adv.png" id="tab-advanced">
-				<img src="./assets/ui/play/cust_tab.png" id="tab-custom">
+				<img src="./assets/ui/play/tab_begin.png" id="tab-beginner" alt="Beginner levels" title="Beginner levels" aria-label="Beginner levels">
+				<img src="./assets/ui/play/tab_inter.png" id="tab-intermediate" alt="Intermediate levels" title="Intermediate levels" aria-label="Intermediate levels">
+				<img src="./assets/ui/play/tab_adv.png" id="tab-advanced" alt="Advanced levels" title="Advanced levels" aria-label="Advanced levels">
+				<img src="./assets/ui/play/cust_tab.png" id="tab-custom" alt="Custom levels" title="Custom levels" aria-label="Custom levels">
 				<div id="level-select-text-window">
 					<img src="./assets/ui/play/text_window.png" style="position: absolute; top: 0; left: 0; z-index: -1;">
 					<div id="level-select-text-window-scrollable">
@@ -346,27 +346,27 @@
 						<div id="leaderboard-scores" style="box-sizing: border-box;"></div>
 					</div>
 				</div>
-				<img src="./assets/ui/play/back_n.png" id="level-select-home-button">
+				<img src="./assets/ui/play/back_n.png" id="level-select-home-button" alt="Back to home" title="Back to home" aria-label="Back to home">
 				<div id="level-select-level-window">
 					<img src="./assets/ui/play/level_window.png">
-					<img id="level-image">
+					<img id="level-image" alt="Level preview" title="Level preview">
 					<p id="level-number"></p>
 					<div id="search-bar"></div>
-					<input id="search-input" maxlength="40" placeholder="Search levels" autocomplete="off" autocorrect="off" spellcheck="false">
-					<img id="sort-icon" src="./assets/svg/event_FILL0_wght400_GRAD0_opsz24.svg" title="Toggle sort">
+					<input id="search-input" maxlength="40" placeholder="Search levels" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search levels" title="Search levels">
+					<img id="sort-icon" src="./assets/svg/event_FILL0_wght400_GRAD0_opsz24.svg" alt="Toggle sort" title="Toggle sort" aria-label="Toggle sort">
 					<p id="new-badge" class="hidden">New!</p>
 				</div>
-				<img id="level-select-prev">
-				<img id="level-select-play">
-				<img id="level-select-next">
-				<img src="./assets/img/round_play_circle_outline_black_18dp.png" id="load-replay-button" title="Load replay from file (Shift-Click to render replay to video, Alt-Shift-Click to render compilation)">
-				<img src="./assets/img/shuffle.png" id="shuffle-button" title="Go to random level">
+				<img id="level-select-prev" alt="Previous level" title="Previous level" aria-label="Previous level">
+				<img id="level-select-play" alt="Play selected level" title="Play selected level" aria-label="Play selected level">
+				<img id="level-select-next" alt="Next level" title="Next level" aria-label="Next level">
+				<img src="./assets/img/round_play_circle_outline_black_18dp.png" id="load-replay-button" alt="Load replay from file" title="Load replay from file (Shift-Click to render replay to video, Alt-Shift-Click to render compilation)" aria-label="Load replay from file (Shift-Click to render replay to video, Alt-Shift-Click to render compilation)">
+				<img src="./assets/img/shuffle.png" id="shuffle-button" alt="Go to random level" title="Go to random level" aria-label="Go to random level">
 			</div>
 
 			<div id="loading" class="hidden">
 				<div id="loading-progress"></div>
 				<img src="./assets/ui/loading/loadinggui.png">
-				<img id="loading-cancel">
+				<img id="loading-cancel" alt="Cancel loading" title="Cancel loading" aria-label="Cancel loading">
 				<p id="loading-level-name"></p>
 			</div>
 
@@ -388,79 +388,79 @@
 					<div class="help-page">
 						<div class="help-heading">Goals</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="startPad"></canvas>
+							<canvas width="80" height="80" data-scene="startPad" aria-hidden="true"></canvas>
 							<div>Start Pad - this is where you start the level.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="endPad"></canvas>
+							<canvas width="80" height="80" data-scene="endPad" aria-hidden="true"></canvas>
 							<div>End Pad - roll your marble here to end the level.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="gems" style="margin-top: 18px;"></canvas>
+							<canvas width="80" height="80" data-scene="gems" style="margin-top: 18px;" aria-hidden="true"></canvas>
 							<div>Gems - if a level has gems, you must pick them all<br>up before you can exit.</div>
 						</div>
 					</div>
 					<div class="help-page">
 						<div class="help-heading">Bonus Items (1/2)</div>
 						<div class="help-canvas-row" style="margin-top: -20px;">
-							<canvas width="80" height="80" data-scene="superSpeed"></canvas>
+							<canvas width="80" height="80" data-scene="superSpeed" aria-hidden="true"></canvas>
 							<div>Super Speed PowerUp - gives you a burst of speed.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="superJump"></canvas>
+							<canvas width="80" height="80" data-scene="superJump" aria-hidden="true"></canvas>
 							<div>Super Jump PowerUp - gives you a big jump up.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="shockAbsorber"></canvas>
+							<canvas width="80" height="80" data-scene="shockAbsorber" aria-hidden="true"></canvas>
 							<div>Shock Absorber PowerUp - absorbs bounce impacts.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="superBounce"></canvas>
+							<canvas width="80" height="80" data-scene="superBounce" aria-hidden="true"></canvas>
 							<div>Super Bounce PowerUp - makes you bounce higher.</div>
 						</div>
 					</div>
 					<div class="help-page">
 						<div class="help-heading">Bonus Items (2/2)</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="gyrocopter"></canvas>
+							<canvas width="80" height="80" data-scene="gyrocopter" aria-hidden="true"></canvas>
 							<div>Gyrocopter PowerUp - slows your fall in the air.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="timeTravel"></canvas>
+							<canvas width="80" height="80" data-scene="timeTravel" aria-hidden="true"></canvas>
 							<div>Time Travel - takes some time off the clock.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="gravityModifier" style="margin-top: 24px;"></canvas>
+							<canvas width="80" height="80" data-scene="gravityModifier" style="margin-top: 24px;" aria-hidden="true"></canvas>
 							<div>Gravity Modifier - Changes the direction of "down"<br>- the new down is in the direction of the arrow.</div>
 						</div>
 					</div>
 					<div class="help-page">
 						<div class="help-heading">Hazards (1/2)</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="ductFan"></canvas>
+							<canvas width="80" height="80" data-scene="ductFan" aria-hidden="true"></canvas>
 							<div>Duct Fan - be careful this doesn't blow you away!</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="tornado"></canvas>
+							<canvas width="80" height="80" data-scene="tornado" aria-hidden="true"></canvas>
 							<div>Tornado - it'll pull you in and spit you out.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="trapDoor" style="margin-top: 18px;"></canvas>
+							<canvas width="80" height="80" data-scene="trapDoor" style="margin-top: 18px;" aria-hidden="true"></canvas>
 							<div>Trap Door - keep moving when you're rolling over<br>one of these.</div>
 						</div>
 					</div>
 					<div class="help-page">
 						<div class="help-heading">Hazards (2/2)</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="bumper"></canvas>
+							<canvas width="80" height="80" data-scene="bumper" aria-hidden="true"></canvas>
 							<div>Bumper - this'll bounce you if you touch it.</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="mine"></canvas>
+							<canvas width="80" height="80" data-scene="mine" aria-hidden="true"></canvas>
 							<div>Land Mine - Warning! &nbsp;Explodes on contact!</div>
 						</div>
 						<div class="help-canvas-row">
-							<canvas width="80" height="80" data-scene="oilslick" style="margin-top: 17px;"></canvas>
+							<canvas width="80" height="80" data-scene="oilslick" style="margin-top: 17px;" aria-hidden="true"></canvas>
 							<div>Oil Slick - you won't have much traction on these<br>surfaces.</div>
 						</div>
 					</div>
@@ -508,17 +508,17 @@
 						<div class="help-paragraph">This web port of Marble Blast Gold was done by Vanilagy - all the code is free to access on <a href="https://github.com/Vanilagy/MarbleBlast" target="_blank">GitHub</a>. Full rights go to GarageGames and other creators of this game. Special thanks to the maintainers of three.js and OimoPhysics for making this project possible!</div>
 					</div>
 				</div>
-				<img id="help-prev">
-				<img id="help-back">
-				<img id="help-next">
+				<img id="help-prev" alt="Previous help page" title="Previous help page" aria-label="Previous help page">
+				<img id="help-back" alt="Back to menu" title="Back to menu" aria-label="Back to menu">
+				<img id="help-next" alt="Next help page" title="Next help page" aria-label="Next help page">
 			</div>
 
 			<div id="options" class="hidden">
 				<img src="./assets/ui/options/options_base.png" style="pointer-events: none; display: block;">
-				<img src="./assets/ui/options/graf_tab.png" id="tab-graphics">
-				<img src="./assets/ui/options/aud_tab.png" id="tab-audio">
-				<img src="./assets/ui/options/cntr_tab.png" id="tab-controls">
-				<img src="./assets/ui/options/mainm_n.png" id="options-home">
+				<img src="./assets/ui/options/graf_tab.png" id="tab-graphics" alt="Graphics options" title="Graphics options" aria-label="Graphics options">
+				<img src="./assets/ui/options/aud_tab.png" id="tab-audio" alt="Audio options" title="Audio options" aria-label="Audio options">
+				<img src="./assets/ui/options/cntr_tab.png" id="tab-controls" alt="Controls options" title="Controls options" aria-label="Controls options">
+				<img src="./assets/ui/options/mainm_n.png" id="options-home" alt="Back to home" title="Back to home" aria-label="Back to home">
 
 				<div id="options-graphics">
 					<img src="./assets/ui/options/graf_txt.png" id="graphics-text">

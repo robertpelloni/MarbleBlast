@@ -65,19 +65,47 @@ resize();
 let dislikesFullscreen = false;
 const fullscreenEnforcer = document.querySelector('#fullscreen-enforcer');
 
-fullscreenEnforcer.addEventListener('click', () => {
-	document.documentElement.requestFullscreen();
+// Keyboard parity (UNVERIFIED behavior): fullscreen entry was tap/click-only; labels stay HTML-owned.
+(fullscreenEnforcer as HTMLElement).tabIndex = 0;
+fullscreenEnforcer.setAttribute('role', 'button');
+fullscreenEnforcer.setAttribute('aria-label', 'Enter fullscreen');
+const requestFullscreen = () => document.documentElement.requestFullscreen();
+fullscreenEnforcer.addEventListener('click', requestFullscreen);
+(fullscreenEnforcer as HTMLElement).addEventListener('keydown', (e: KeyboardEvent) => {
+	if (e.key === 'Enter' || e.key === ' ') {
+		e.preventDefault();
+		requestFullscreen();
+	}
 });
-fullscreenEnforcer.querySelector('img').addEventListener('click', (e) => {
+const enforcerClose = fullscreenEnforcer.querySelector('img');
+enforcerClose.setAttribute('role', 'button');
+(enforcerClose as HTMLElement).tabIndex = 0;
+const dismissEnforcer = (e: Event) => {
 	dislikesFullscreen = true;
 	fullscreenEnforcer.classList.add('hidden');
 	e.stopPropagation();
+};
+enforcerClose.addEventListener('click', dismissEnforcer as EventListener);
+(enforcerClose as HTMLElement).addEventListener('keydown', (e: KeyboardEvent) => {
+	if (e.key === 'Enter' || e.key === ' ') {
+		e.preventDefault();
+		dismissEnforcer(e);
+	}
 });
 
-const enterFullscreenButton = document.querySelector('#enter-fullscreen');
-enterFullscreenButton.addEventListener('click', () => {
+const enterFullscreenButton = document.querySelector('#enter-fullscreen') as HTMLImageElement;
+enterFullscreenButton.tabIndex = 0;
+if (!enterFullscreenButton.hasAttribute('role')) enterFullscreenButton.setAttribute('role', 'button');
+const enterFullscreen = () => {
 	document.documentElement.requestFullscreen();
 	dislikesFullscreen = false; // They changed their mind, yay
+};
+enterFullscreenButton.addEventListener('click', enterFullscreen);
+enterFullscreenButton.addEventListener('keydown', (e: KeyboardEvent) => {
+	if (e.key === 'Enter' || e.key === ' ') {
+		e.preventDefault();
+		enterFullscreen();
+	}
 });
 
 let fullscreenButtonVisibility = true;

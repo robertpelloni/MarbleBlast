@@ -170,6 +170,28 @@ export abstract class LevelSelect {
 			this.selectBasedOnSearchQuery(false);
 			this.displayMission();
 		});
+
+		// Level Editor entry point (UNVERIFIED, no lint/compile): menu.init() constructs the editor overlay
+		// but nothing ever called editor.show(), so it never shipped. Asset-free text button works for both
+		// MBG/MBP skins; closing returns home via the editor's existing hideEditor callback.
+		let openEditorButton = document.createElement('button');
+		openEditorButton.textContent = 'Level Editor';
+		openEditorButton.title = 'Open the in-browser level editor (work in progress)';
+		openEditorButton.setAttribute('aria-label', 'Open the in-browser level editor');
+		openEditorButton.setAttribute('role', 'button');
+		openEditorButton.tabIndex = 0;
+		const openEditor = () => {
+			this.hide();
+			state.menu.editor.show();
+		};
+		openEditorButton.addEventListener('click', openEditor);
+		openEditorButton.addEventListener('keydown', (e: KeyboardEvent) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				openEditor();
+			}
+		});
+		this.div.appendChild(openEditorButton);
 	}
 
 	show() {

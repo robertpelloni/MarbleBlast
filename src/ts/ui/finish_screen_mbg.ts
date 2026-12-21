@@ -38,6 +38,15 @@ export class MbgFinishScreen extends FinishScreen {
 	constructor(menu: Menu) {
 		super(menu);
 
+		// Keyboard parity (UNVERIFIED behavior): MBP uses central setupButton, MBG was mouse/touch-only. Labels stay HTML-owned.
+		if (this.viewReplayButton.tabIndex < 0) this.viewReplayButton.tabIndex = 0;
+		if (!this.viewReplayButton.hasAttribute('role')) this.viewReplayButton.setAttribute('role', 'button');
+		this.viewReplayButton.addEventListener('keydown', (e: KeyboardEvent) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				this.onViewReplayButtonClick((e as KeyboardEvent).altKey);
+			}
+		});
 		this.viewReplayButton.addEventListener('click', async (e) => {
 			if (e.button !== 0) return;
 			this.onViewReplayButtonClick(e.altKey);

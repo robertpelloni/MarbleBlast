@@ -208,14 +208,14 @@
 <div class="options-container" role="dialog" aria-modal="true">
   <h2>Options</h2>
 
-  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close options and return home" role="button" tabindex="0" class="home-btn" on:click={hideOptions} on:keydown={(e) => { if (e.key === 'Enter') hideOptions() }} />
+  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close options and return home" role="button" tabindex="0" class="home-btn" on:click={hideOptions} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideOptions(); } }} />
 
   <div class="tabs" role="tablist" aria-label="Options sections">
-    <div class="tab" class:active={activeTab === 'graphics'} role="tab" tabindex="0" aria-selected={activeTab === 'graphics'} title="Resolution, field of view, and frame-rate settings" on:click={() => activeTab = 'graphics'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'graphics' }}>Graphics</div>
-    <div class="tab" class:active={activeTab === 'audio'} role="tab" tabindex="0" aria-selected={activeTab === 'audio'} title="Music and sound volume" on:click={() => activeTab = 'audio'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'audio' }}>Audio</div>
-    <div class="tab" class:active={activeTab === 'controls'} role="tab" tabindex="0" aria-selected={activeTab === 'controls'} title="Mouse, keyboard, and gamepad bindings" on:click={() => activeTab = 'controls'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'controls' }}>Controls</div>
+    <div class="tab" class:active={activeTab === 'graphics'} role="tab" tabindex="0" aria-selected={activeTab === 'graphics'} title="Resolution, field of view, and frame-rate settings" aria-label="Graphics options" on:click={() => activeTab = 'graphics'}    on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activeTab = 'graphics'; } }}>Graphics</div>
+    <div class="tab" class:active={activeTab === 'audio'} role="tab" tabindex="0" aria-selected={activeTab === 'audio'} title="Music and sound volume" aria-label="Audio options" on:click={() => activeTab = 'audio'}    on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activeTab = 'audio'; } }}>Audio</div>
+    <div class="tab" class:active={activeTab === 'controls'} role="tab" tabindex="0" aria-selected={activeTab === 'controls'} title="Mouse, keyboard, and gamepad bindings" aria-label="Controls options" on:click={() => activeTab = 'controls'}    on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activeTab = 'controls'; } }}>Controls</div>
     {#if isMbp || settings.touchControls}
-      <div class="tab" class:active={activeTab === 'touch'} role="tab" tabindex="0" aria-selected={activeTab === 'touch'} title="Touch joystick and action-button layout" on:click={() => activeTab = 'touch'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'touch' }}>Touch</div>
+      <div class="tab" class:active={activeTab === 'touch'} role="tab" tabindex="0" aria-selected={activeTab === 'touch'} title="Touch joystick and action-button layout" aria-label="Touch options" on:click={() => activeTab = 'touch'}    on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activeTab = 'touch'; } }}>Touch</div>
     {/if}
   </div>
 
@@ -224,14 +224,14 @@
       <div class="row">
         <div class="label">Field of View</div>
         <div class="control">
-          <input type="range" min="30" max="120" value={settings.fov || 90} on:input={(e) => updateSetting('fov', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="30" max="120" value={settings.fov || 90} aria-label="Field of view" title="Field of view" on:input={(e) => updateSetting('fov', parseFloat(e.currentTarget.value))} />
           <span>{settings.fov || 90}</span>
         </div>
       </div>
       <div class="row">
         <div class="label">Resolution Scale</div>
         <div class="control">
-          <input type="range" min="0.1" max="1" step="0.1" value={settings.resolutionScale || 1} on:input={(e) => updateSetting('resolutionScale', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="0.1" max="1" step="0.1" value={settings.resolutionScale || 1} aria-label="Resolution scale" title="Resolution scale" on:input={(e) => updateSetting('resolutionScale', parseFloat(e.currentTarget.value))} />
           <span>{settings.resolutionScale || 1}</span>
         </div>
       </div>
@@ -240,7 +240,7 @@
         <div class="row">
           <div class="label">Reflective Marble</div>
           <div class="control">
-            <select value={settings.marbleReflectivity} on:change={(e) => updateSetting('marbleReflectivity', parseInt(e.currentTarget.value))}>
+            <select value={settings.marbleReflectivity} aria-label="Reflective marble" title="Reflective marble" on:change={(e) => updateSetting('marbleReflectivity', parseInt(e.currentTarget.value))}>
               <option value="0">Contextual</option>
               <option value="1">Disabled</option>
               <option value="2">Enabled</option>
@@ -250,7 +250,7 @@
         <div class="row">
           <div class="label">Pixel Ratio</div>
           <div class="control">
-            <select value={settings.pixelRatio} on:change={(e) => updateSetting('pixelRatio', parseInt(e.currentTarget.value))}>
+            <select value={settings.pixelRatio} aria-label="Pixel ratio" title="Pixel ratio" on:change={(e) => updateSetting('pixelRatio', parseInt(e.currentTarget.value))}>
               <option value="0">Max 0.5</option>
               <option value="1">Max 1.0</option>
               <option value="2">Max 1.5</option>
@@ -262,13 +262,13 @@
         <div class="row">
           <div class="label">Low-latency mode</div>
           <div class="control">
-            <input type="checkbox" checked={settings.canvasDesynchronized} on:change={(e) => { updateSetting('canvasDesynchronized', e.currentTarget.checked); onRefresh(); }} />
+            <input type="checkbox" checked={settings.canvasDesynchronized} aria-label="Low-latency mode" title="Low-latency mode" on:change={(e) => { updateSetting('canvasDesynchronized', e.currentTarget.checked); onRefresh(); }} />
           </div>
         </div>
         <div class="row">
           <div class="label">Frame Rate Cap</div>
           <div class="control">
-            <select value={settings.frameRateCap} on:change={(e) => updateSetting('frameRateCap', parseInt(e.currentTarget.value))}>
+            <select value={settings.frameRateCap} aria-label="Frame rate cap" title="Frame rate cap" on:change={(e) => updateSetting('frameRateCap', parseInt(e.currentTarget.value))}>
               <option value="0">30</option>
               <option value="1">60</option>
               <option value="2">90</option>
@@ -284,22 +284,22 @@
         <div class="row">
           <div class="label">Show Frame Rate</div>
           <div class="control">
-            <input type="checkbox" checked={settings.showFrameRate} on:change={(e) => updateSetting('showFrameRate', e.currentTarget.checked)} />
+            <input type="checkbox" checked={settings.showFrameRate} aria-label="Show frame rate" title="Show frame rate" on:change={(e) => updateSetting('showFrameRate', e.currentTarget.checked)} />
           </div>
         </div>
         <div class="row">
           <div class="label">Thousandths</div>
           <div class="control">
-            <input type="checkbox" checked={settings.showThousandths} on:change={(e) => updateSetting('showThousandths', e.currentTarget.checked)} />
+            <input type="checkbox" checked={settings.showThousandths} aria-label="Thousandths" title="Thousandths" on:change={(e) => updateSetting('showThousandths', e.currentTarget.checked)} />
           </div>
         </div>
         <div class="row">
           <div class="label">Custom Marble</div>
           <div class="control">
             {#if hasMarbleTexture}
-              <button on:click={onClearMarbleTexture} style="background: darkred; margin-right: 5px;">Clear</button>
+              <button on:click={onClearMarbleTexture} style="background: darkred; margin-right: 5px;" aria-label="Clear custom marble texture" title="Clear custom marble texture">Clear</button>
             {/if}
-            <button on:click={onPickMarbleTexture}>Select File</button>
+            <button on:click={onPickMarbleTexture} aria-label="Select custom marble texture file" title="Select custom marble texture file">Select File</button>
           </div>
         </div>
       {/if}
@@ -308,14 +308,14 @@
       <div class="row">
         <div class="label">Music Volume</div>
         <div class="control">
-          <input type="range" min="0" max="1" step="0.01" value={settings.musicVolume ?? 0.5} on:input={(e) => { updateSetting('musicVolume', parseFloat(e.currentTarget.value)); dispatch('audioUpdate'); }} />
+          <input type="range" min="0" max="1" step="0.01" value={settings.musicVolume ?? 0.5} aria-label="Music volume" title="Music volume" on:input={(e) => { updateSetting('musicVolume', parseFloat(e.currentTarget.value)); dispatch('audioUpdate'); }} />
           <span>{Math.floor((settings.musicVolume ?? 0.5) * 100)}%</span>
         </div>
       </div>
       <div class="row">
         <div class="label">Sound Volume</div>
         <div class="control">
-          <input type="range" min="0" max="1" step="0.01" value={settings.soundVolume ?? 0.7} on:input={(e) => { updateSetting('soundVolume', parseFloat(e.currentTarget.value)); dispatch('audioUpdate'); }} />
+          <input type="range" min="0" max="1" step="0.01" value={settings.soundVolume ?? 0.7} aria-label="Sound volume" title="Sound volume" on:input={(e) => { updateSetting('soundVolume', parseFloat(e.currentTarget.value)); dispatch('audioUpdate'); }} />
           <span>{Math.floor((settings.soundVolume ?? 0.7) * 100)}%</span>
         </div>
       </div>
@@ -324,7 +324,7 @@
       <div class="row">
         <div class="label">Mouse Sensitivity</div>
         <div class="control">
-          <input type="range" min="0.01" max="1" step="0.01" value={settings.mouseSensitivity ?? 0.25} on:input={(e) => updateSetting('mouseSensitivity', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="0.01" max="1" step="0.01" value={settings.mouseSensitivity ?? 0.25} aria-label="Mouse sensitivity" title="Mouse sensitivity" on:input={(e) => updateSetting('mouseSensitivity', parseFloat(e.currentTarget.value))} />
           <span>{Math.floor((settings.mouseSensitivity ?? 0.25) * 100)}%</span>
         </div>
       </div>
@@ -332,19 +332,19 @@
       <div class="row">
         <div class="label">Always Free-Look</div>
         <div class="control">
-          <input type="checkbox" checked={settings.alwaysFreeLook} on:change={(e) => updateSetting('alwaysFreeLook', e.currentTarget.checked)} />
+          <input type="checkbox" checked={settings.alwaysFreeLook} aria-label="Always free-look" title="Always free-look" on:change={(e) => updateSetting('alwaysFreeLook', e.currentTarget.checked)} />
         </div>
       </div>
       <div class="row">
         <div class="label">Keyboard Speed</div>
         <div class="control">
-          <input type="range" min="0" max="1" step="0.01" value={settings.keyboardSensitivity ?? 1.0} on:input={(e) => updateSetting('keyboardSensitivity', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="0" max="1" step="0.01" value={settings.keyboardSensitivity ?? 1.0} aria-label="Keyboard speed" title="Keyboard speed" on:input={(e) => updateSetting('keyboardSensitivity', parseFloat(e.currentTarget.value))} />
         </div>
       </div>
       <div class="row">
         <div class="label">Input Type</div>
         <div class="control">
-          <select value={settings.inputType} on:change={(e) => { updateSetting('inputType', parseInt(e.currentTarget.value)); onRefresh(); }}>
+          <select value={settings.inputType} aria-label="Input type" title="Input type" on:change={(e) => { updateSetting('inputType', parseInt(e.currentTarget.value)); onRefresh(); }}>
             <option value="0">Auto</option>
             <option value="1">Keyboard + Mouse</option>
             <option value="2">Touch</option>
@@ -355,7 +355,7 @@
       <div class="row">
         <div class="label">Invert Y-Axis</div>
         <div class="control">
-          <input type="checkbox" checked={settings.invertYAxis} on:change={(e) => updateSetting('invertYAxis', e.currentTarget.checked)} />
+          <input type="checkbox" checked={settings.invertYAxis} aria-label="Invert Y-axis" title="Invert Y-axis" on:change={(e) => updateSetting('invertYAxis', e.currentTarget.checked)} />
         </div>
       </div>
 
@@ -364,8 +364,8 @@
         <div class="row">
           <div class="label">{bind.label}</div>
           <div class="control" style="gap: 10px;">
-            <button on:click={() => changeKeybinding(bind.key, false)}>{formatKeybinding(bind.key)}</button>
-            <button on:click={() => changeKeybinding(bind.key, true)}>Gamepad: {formatGamepadKeybindingForButton(bind.key)}</button>
+            <button on:click={() => changeKeybinding(bind.key, false)} aria-label="Rebind keyboard: {bind.label}" title="Rebind keyboard: {bind.label}">{formatKeybinding(bind.key)}</button>
+            <button on:click={() => changeKeybinding(bind.key, true)} aria-label="Rebind gamepad: {bind.label}" title="Rebind gamepad: {bind.label}">Gamepad: {formatGamepadKeybindingForButton(bind.key)}</button>
           </div>
         </div>
       {/each}
@@ -374,7 +374,7 @@
       <div class="row" title="Fixed locks the joystick to a specific spot. Dynamic spawns the joystick wherever you touch.">
         <div class="label">Joystick Mode</div>
         <div class="control">
-          <select value={settings.joystickPosition} on:change={(e) => updateSetting('joystickPosition', parseInt(e.currentTarget.value))}>
+          <select value={settings.joystickPosition} aria-label="Joystick mode" title="Fixed locks the joystick to a specific spot. Dynamic spawns the joystick wherever you touch." on:change={(e) => updateSetting('joystickPosition', parseInt(e.currentTarget.value))}>
             <option value="0">Fixed</option>
             <option value="1">Dynamic</option>
           </select>
@@ -383,20 +383,20 @@
       <div class="row">
         <div class="label">Joystick Size</div>
         <div class="control">
-          <input type="range" min="100" max="500" value={settings.joystickSize || 200} on:input={(e) => updateSetting('joystickSize', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="100" max="500" value={settings.joystickSize || 200} aria-label="Joystick size" title="Joystick size" on:input={(e) => updateSetting('joystickSize', parseFloat(e.currentTarget.value))} />
           <span>{settings.joystickSize || 200}</span>
         </div>
       </div>
       <div class="row">
         <div class="label">Joystick X Offset</div>
         <div class="control">
-          <input type="range" min="0" max="300" value={settings.joystickLeftOffset || 75} on:input={(e) => updateSetting('joystickLeftOffset', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="0" max="300" value={settings.joystickLeftOffset || 75} aria-label="Joystick X offset" title="Joystick X offset" on:input={(e) => updateSetting('joystickLeftOffset', parseFloat(e.currentTarget.value))} />
         </div>
       </div>
       <div class="row">
         <div class="label">Joystick Y Pos</div>
         <div class="control">
-          <input type="range" min="0" max="1" step="0.05" value={settings.joystickVerticalPosition || 0.5} on:input={(e) => updateSetting('joystickVerticalPosition', parseFloat(e.currentTarget.value))} />
+          <input type="range" min="0" max="1" step="0.05" value={settings.joystickVerticalPosition || 0.5} aria-label="Joystick Y position" title="Joystick Y position" on:input={(e) => updateSetting('joystickVerticalPosition', parseFloat(e.currentTarget.value))} />
         </div>
       </div>
     {/if}
@@ -415,8 +415,8 @@
   <div class="modal-overlay">
     <h2>{@html rebindState.conflictText}</h2>
     <div class="confirm-buttons">
-      <img src="./assets/ui/options/yes.png" alt="Yes, rebind anyway" title="Yes, replace the conflicting binding" role="button" tabindex="0" on:click={confirmRebind} on:keydown={(e) => { if(e.key === 'Enter') confirmRebind() }} />
-      <img src="./assets/ui/options/no.png" alt="No, keep existing binding" title="No, keep the existing binding" role="button" tabindex="0" on:click={declineRebind} on:keydown={(e) => { if(e.key === 'Enter') declineRebind() }} />
+      <img src="./assets/ui/options/yes.png" alt="Yes, rebind anyway" title="Yes, replace the conflicting binding" aria-label="Yes, replace the conflicting binding" role="button" tabindex="0" on:click={confirmRebind} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmRebind(); } }} />
+      <img src="./assets/ui/options/no.png" alt="No, keep existing binding" title="No, keep the existing binding" aria-label="No, keep the existing binding" role="button" tabindex="0" on:click={declineRebind} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); declineRebind(); } }} />
     </div>
   </div>
 {/if}

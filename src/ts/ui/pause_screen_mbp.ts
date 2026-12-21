@@ -106,13 +106,23 @@ class Jukebox {
 			}
 		});
 
-		// Create all the elements for the songs
+		// Create all the elements for the songs (keyboard parity, UNVERIFIED behavior): song rows were mouse-only; labels are the song names.
 		for (let key in SONGS) {
 			let element = document.createElement('div');
 			element.textContent = SONGS[key as keyof typeof SONGS];
+			element.setAttribute('role', 'button');
+			element.tabIndex = 0;
+			element.setAttribute('aria-label', 'Play ' + SONGS[key as keyof typeof SONGS]);
+			element.setAttribute('title', 'Play ' + SONGS[key as keyof typeof SONGS]);
 			this.songsContainer.appendChild(element);
 
 			element.addEventListener('mousedown', () => this.select(key));
+			element.addEventListener('keydown', (e: KeyboardEvent) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					this.select(key);
+				}
+			});
 		}
 	}
 
@@ -140,22 +150,26 @@ class Jukebox {
 	}
 
 	updateNextPrevButtons() {
-		// Enable or disable the next button based on if there are still songs to come
+		// Enable or disable the next button based on if there are still songs to come (aria-disabled mirrors pointerEvents for AT honesty).
 		if (this.selectedIndex === null || this.selectedIndex === Object.keys(SONGS).length - 1) {
 			this.nextButton.src = this.menu.uiAssetPath + 'play/next_i.png';
 			this.nextButton.style.pointerEvents = 'none';
+			this.nextButton.setAttribute('aria-disabled', 'true');
 		} else {
 			if (this.nextButton.src.endsWith('i.png')) this.nextButton.src = this.menu.uiAssetPath + 'play/next_n.png';
 			this.nextButton.style.pointerEvents = '';
+			this.nextButton.setAttribute('aria-disabled', 'false');
 		}
 
 		// Enable or disable the prev button based on if there are still songs to come
 		if (this.selectedIndex === null || this.selectedIndex === 0) {
 			this.prevButton.src = this.menu.uiAssetPath + 'play/prev_i.png';
 			this.prevButton.style.pointerEvents = 'none';
+			this.prevButton.setAttribute('aria-disabled', 'true');
 		} else {
 			if (this.prevButton.src.endsWith('i.png')) this.prevButton.src = this.menu.uiAssetPath + 'play/prev_n.png';
 			this.prevButton.style.pointerEvents = '';
+			this.prevButton.setAttribute('aria-disabled', 'false');
 		}
 	}
 

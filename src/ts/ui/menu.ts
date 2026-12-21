@@ -68,6 +68,16 @@ export abstract class Menu {
 
 	/** Sets up a Torque GUI button element which can take on different variants and switch between them quickly. */
 	setupVaryingButton(element: HTMLImageElement, paths: string[], onclick: (ev?: MouseEvent) => any, loadDisabledImage = false, triggerOnMouseDown = false, playHoverSound = true, rapidFireOnHold = false) {
+		// Keyboard parity (UNVERIFIED behavior): image buttons were mouse/touch-only. Labels stay HTML-owned; no invented names here.
+		if (element.tabIndex < 0) element.tabIndex = 0;
+		if (!element.hasAttribute('role')) element.setAttribute('role', 'button');
+		element.addEventListener('keydown', (e: KeyboardEvent) => {
+			if (e.key === 'Enter' || e.key === ' ') {
+				if (element.style.pointerEvents === 'none') return;
+				e.preventDefault();
+				onclick?.({ button: 0 } as MouseEvent);
+			}
+		});
 		let ogPaths = paths.slice();
 		paths = paths.map(x => this.uiAssetPath + x);
 		let held = false;
@@ -269,6 +279,9 @@ export abstract class Menu {
 
 			let okayButton = document.createElement('img');
 			okayButton.classList.add('_okay');
+			okayButton.alt = 'Okay';
+			okayButton.title = 'Dismiss: ' + heading;
+			okayButton.setAttribute('aria-label', 'Dismiss: ' + heading);
 			this.setupButton(okayButton, this.popupOkaySrc, () => {
 				this.popupContainer.removeChild(div);
 				if (this.popupContainer.children.length === 0) this.popupContainer.style.display = 'none';
@@ -301,6 +314,9 @@ export abstract class Menu {
 
 			let noButton = document.createElement('img');
 			noButton.classList.add('_no');
+			noButton.alt = 'No';
+			noButton.title = 'Cancel and close: ' + heading;
+			noButton.setAttribute('aria-label', 'Cancel and close: ' + heading);
 			this.setupButton(noButton, this.popupNoSrc, () => {
 				this.popupContainer.removeChild(div);
 				if (this.popupContainer.children.length === 0) this.popupContainer.style.display = 'none';
@@ -312,6 +328,9 @@ export abstract class Menu {
 
 			let yesButton = document.createElement('img');
 			yesButton.classList.add('_yes');
+			yesButton.alt = 'Yes';
+			yesButton.title = 'Confirm: ' + heading;
+			yesButton.setAttribute('aria-label', 'Confirm: ' + heading);
 			this.setupButton(yesButton, this.popupYesSrc, () => {
 				this.popupContainer.removeChild(div);
 				if (this.popupContainer.children.length === 0) this.popupContainer.style.display = 'none';

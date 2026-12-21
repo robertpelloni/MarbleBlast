@@ -1,3 +1,8 @@
+## 2.6.25
+- Disabled buttons stay disabled for keyboard: `menu.setupVaryingButton` keydown now respects `pointerEvents === 'none'` like mouse/touch.
+- Editor export/save honesty: `LevelEditor` export and save now report omitted non-TSStatic shape counts instead of silent success.
+- Fixed `npm run compile`: fullscreen keydown handlers typed on `HTMLElement`, `home_mbp` online button cast.
+
 ## 2.6.24
 - Fixed Controls tab crash: registered `use2`/`lookUp`/`lookDown` key mappings with defaults, backfill stale saves, render unmapped keys as "None".
 - Restored 2.6.21–2.6.24 notes to the in-app version history so the home badge tracks releases again.

@@ -233,6 +233,7 @@ export class Level extends Scheduler {
 	/** When the jump button was pressed, remember that it was pressed until the next tick to execute the jump. */
 	jumpQueued = false;
 	useQueued = false;
+	useQueued2 = false;
 	blastQueued = false;
 	/** Whether or not the player is currently pressing the restart button. */
 	pressingRestart = false;
@@ -1112,7 +1113,7 @@ export class Level extends Scheduler {
 		if (time === undefined) time = performance.now();
 		let playReplay = this.replay.mode === 'playback';
 
-		if (!playReplay && !state.menu.finishScreen.showing && (isPressed('use') || this.useQueued) && getPressedFlag('use')) {
+		if (!playReplay && !state.menu.finishScreen.showing && ((isPressed('use') || this.useQueued) && getPressedFlag('use') || (isPressed('use2') || this.useQueued2) && getPressedFlag('use2'))) {
 			if (this.outOfBounds && !this.finishTime) {
 				// Skip the out of bounds "animation" and restart immediately
 				this.restart(false);
@@ -1127,6 +1128,7 @@ export class Level extends Scheduler {
 			resetPressedFlag('pause');
 			resetPressedFlag('jump');
 			resetPressedFlag('use');
+			resetPressedFlag('use2');
 			resetPressedFlag('restart');
 			this.pause();
 		}
@@ -1204,6 +1206,7 @@ export class Level extends Scheduler {
 
 			this.jumpQueued = false;
 			this.useQueued = false;
+			this.useQueued2 = false;
 			this.blastQueued = false;
 
 			let yawChange = 0.0;
@@ -1212,8 +1215,8 @@ export class Level extends Scheduler {
 			let amount = Util.lerp(1, 6, StorageManager.data.settings.keyboardSensitivity);
 			if (isPressed('cameraLeft')) yawChange += amount;
 			if (isPressed('cameraRight')) yawChange -= amount;
-			if (isPressed('cameraUp')) pitchChange -= amount;
-			if (isPressed('cameraDown')) pitchChange += amount;
+			if (isPressed('cameraUp') || isPressed('lookUp')) pitchChange -= amount;
+			if (isPressed('cameraDown') || isPressed('lookDown')) pitchChange += amount;
 
 			yawChange -= gamepadAxes.cameraX * Util.lerp(0.5, 10, StorageManager.data.settings.mouseSensitivity);
 			if (freeLook) pitchChange += gamepadAxes.cameraY * Util.lerp(0.5, 10, StorageManager.data.settings.mouseSensitivity);
@@ -1614,6 +1617,7 @@ export class Level extends Scheduler {
 				hideTouchControls();
 
 				resetPressedFlag('use');
+				resetPressedFlag('use2');
 				resetPressedFlag('jump');
 				resetPressedFlag('restart');
 			});

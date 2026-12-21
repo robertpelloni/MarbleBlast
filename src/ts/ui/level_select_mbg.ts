@@ -49,11 +49,20 @@ export class MbgLevelSelect extends LevelSelect {
 		await super.init();
 
 		const setupTab = (element: HTMLImageElement, levels: Mission[]) => {
+			// Keyboard parity (UNVERIFIED behavior): tabs were mouse-only; labels stay HTML-owned.
+			if (element.tabIndex < 0) element.tabIndex = 0;
+			if (!element.hasAttribute('role')) element.setAttribute('role', 'button');
 			element.addEventListener('mousedown', (e) => {
 				if (e.button !== 0) return;
 				mainAudioManager.play('buttonpress.wav');
 			});
 			element.addEventListener('click', (e) => e.button === 0 && this.setMissionArray(levels));
+			element.addEventListener('keydown', (e: KeyboardEvent) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					this.setMissionArray(levels);
+				}
+			});
 		};
 		setupTab(this.tabBeginner, MissionLibrary.goldBeginner);
 		setupTab(this.tabIntermediate, MissionLibrary.goldIntermediate);
