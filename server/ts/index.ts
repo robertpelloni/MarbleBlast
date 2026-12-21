@@ -1,13 +1,10 @@
 import * as http from 'http';
 import * as path from 'path';
 import * as url from 'url';
-import * as Database from 'better-sqlite3';
+import Database from 'better-sqlite3';
 import * as fs from 'fs-extra';
-import * as serveStatic_ from 'serve-static';
+import serveStatic from 'serve-static';
 import finalhandler from 'finalhandler';
-
-// Do some hackery to satisfy rollup
-const serveStatic = serveStatic_;
 
 import { shared } from './shared';
 import { getDirectoryStructure, getVersionHistory, logUserError, registerActivity, registerLevelStatistics } from './misc';

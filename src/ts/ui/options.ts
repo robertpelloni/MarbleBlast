@@ -2,6 +2,7 @@ import { state } from "../state";
 import { StorageManager } from "../storage";
 import { Util } from "../util";
 import { Menu } from "./menu";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import OptionsUI from "./svelte/OptionsUI.svelte";
 

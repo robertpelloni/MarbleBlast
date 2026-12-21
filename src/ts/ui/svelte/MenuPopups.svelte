@@ -26,10 +26,10 @@
         <div class="_custom">{@html alertState.customHtml.innerHTML}</div>
       {/if}
       {#if alertState.type === 'alert'}
-        <img class="btn-okay" src={alertState.popupOkaySrc} alt="Okay" on:click={handleOkay} on:keydown={(e) => { if(e.key === 'Enter') handleOkay() }} tabindex="0" />
+        <img class="btn-okay" src={alertState.popupOkaySrc} alt="Okay, dismiss dialog" title="Okay, dismiss this dialog" role="button" on:click={handleOkay} on:keydown={(e) => { if(e.key === 'Enter') handleOkay() }} tabindex="0" />
       {:else if alertState.type === 'confirm'}
-        <img class="btn-no" src={alertState.popupNoSrc} alt="No" on:click={handleNo} on:keydown={(e) => { if(e.key === 'Enter') handleNo() }} tabindex="0" />
-        <img class="btn-yes" src={alertState.popupYesSrc} alt="Yes" on:click={handleYes} on:keydown={(e) => { if(e.key === 'Enter') handleYes() }} tabindex="0" />
+        <img class="btn-no" src={alertState.popupNoSrc} alt="No, cancel" title="No, cancel this action" role="button" on:click={handleNo} on:keydown={(e) => { if(e.key === 'Enter') handleNo() }} tabindex="0" />
+        <img class="btn-yes" src={alertState.popupYesSrc} alt="Yes, confirm" title="Yes, confirm this action" role="button" on:click={handleYes} on:keydown={(e) => { if(e.key === 'Enter') handleYes() }} tabindex="0" />
       {/if}
     </div>
   </div>

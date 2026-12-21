@@ -1,3 +1,8 @@
+## 2.6.23
+- Fixed server startup crash: `better-sqlite3` and `serve-static` default imports (rollup namespace objects are not constructible/callable).
+- Editor is fully in-game UI now: native `prompt()`/`alert()` replaced with popup text input, explicit messages for empty/missing selections.
+- Parity affordances: labeled home/back buttons, keyboard-accessible tabs and dialogs, jukebox toolbar semantics, ghost smoothing kept as data-only hook.
+
 ## 2.6.22
 - Overhauled gamepad support to allow analog stick inputs to trigger digital actions (e.g. mapping right thumbstick up to jump).
 - Initiated multiplayer latency analyzer core for ghost racing networking.

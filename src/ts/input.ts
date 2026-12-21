@@ -214,7 +214,7 @@ window.addEventListener("gamepadconnected", (e) => {
 });
 
 const updateGamepadInput = () => {
-			let getGamepads = navigator.getGamepads || (navigator as any).webkitGetGamepads || ((): Gamepad[] => []);
+	let getGamepads = navigator.getGamepads || (navigator as any).webkitGetGamepads || ((): Gamepad[] => []);
 	let gamepads = [...getGamepads.call(navigator)].filter(x => x);
 	if (gamepads.length === 0) {
 		// No gamepad active
@@ -323,7 +323,6 @@ export let normalizedJoystickHandlePosition: {x: number, y: number} = null;
 let movementAreaTouchIdentifier: number = null;
 let cameraAreaTouchIdentifier: number = null;
 let lastCameraTouch: Touch = null;
-let lastCameraTouchTime: number = 0;
 let joystickAsCameraTouches: Touch[] = [];
 
 export let useEnabled = false;
@@ -382,7 +381,6 @@ const setupTouchButton = (element: HTMLImageElement, button: keyof typeof gameBu
 const startCameraMovement = (touch: Touch) => {
 	cameraAreaTouchIdentifier = touch.identifier;
 	lastCameraTouch = touch;
-	lastCameraTouchTime = performance.now();
 };
 
 const startCameraMovementFromButton = (touch: Touch) => {

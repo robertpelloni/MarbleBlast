@@ -47,7 +47,7 @@ export abstract class HomeScreen {
 		});
 		menu.setupButton(this.exitButton, this.exitSrc, () => {
 			window.close(); // Won't work unless PWA
-			if (!location.search.includes('app')) location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'; // Internet veterans will recognize this link
+			if (!location.search.includes('app')) state.menu.showAlertPopup('Exit', 'Exit only closes the installed app version. Close this browser tab to leave.');
 		});
 
 		menu.setupButton(this.showChangelogButton, this.showChangelogSrc, () => {

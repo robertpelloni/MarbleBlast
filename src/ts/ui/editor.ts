@@ -4,6 +4,7 @@ import { StorageManager } from "../storage";
 import { MisParser } from "../parsing/mis_parser";
 import { Mission } from "../mission";
 import { MissionLibrary } from "../mission_library";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import LevelEditorSvelte from "./svelte/LevelEditor.svelte";
 
@@ -45,6 +46,8 @@ export class LevelEditor {
 		// Event listener logic moved to Svelte component and handleRaycast
 	}
 
+	private raycastUnavailableNotified = false;
+
 	handleRaycast(e: MouseEvent | undefined) {
 		if (!state.level || !(this as any).svelteComponent?.visible || !e) return;
 
@@ -58,7 +61,11 @@ export class LevelEditor {
 			let firstHit = hit[0];
 			console.log("Editor raycast hit:", firstHit.object.name, "at", firstHit.point);
 			state.menu.showAlertPopup("Editor Hit", "Selected: " + (firstHit.object.name || "Unknown") + "\nPos: " + firstHit.point.toArray().map((x: number) => x.toFixed(2)).join(', '));
-		} else {
+		} else if (hit === null && !this.raycastUnavailableNotified) {
+			// Custom renderer has no Raycaster yet (level.ts stub): say so once per session instead of silent console spam.
+			this.raycastUnavailableNotified = true;
+			state.menu.showAlertPopup("Level Editor", "Object picking is not available yet: the custom renderer has no raycaster. Placement and export still work.");
+		} else if (hit !== null) {
 			console.log("Editor clicked empty space");
 		}
 	}
@@ -98,6 +105,7 @@ export class LevelEditor {
 		misString += "    datablock = \"StartPad\";\n";
 		misString += "  };\n";
 
+		let skippedShapes = 0;
 		if (state.level) {
 			for (let shape of state.level.shapes) {
 				if (shape.isTSStatic) {
@@ -108,8 +116,14 @@ export class LevelEditor {
 					misString += "    scale = \"1 1 1\";\n";
 					misString += "    shapeName = \"~/" + shape.dtsPath + "\";\n";
 					misString += "  };\n";
+				} else {
+					skippedShapes++;
 				}
 			}
+		}
+		if (skippedShapes > 0) {
+			misString += "  // WARNING: " + skippedShapes + " non-TSStatic shape(s) omitted by the WIP exporter (only TSStatic is serialized).\n";
+			console.warn("serializeMission omitted " + skippedShapes + " non-TSStatic shape(s).");
 		}
 
 		misString += "};\n";

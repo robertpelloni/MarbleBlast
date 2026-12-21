@@ -37,11 +37,11 @@
         {playing ? 'Playing' : 'Stopped'}
       {/if}
     </p>
-    <div class="controls">
-      <img src="./assets/ui_mbp/play/prev_{selectedIndex === null || selectedIndex === 0 ? 'i' : 'n'}.png" alt="Prev" on:click={onPrev} on:keydown={(e) => { if(e.key === 'Enter') onPrev() }} tabindex="0" />
-      <img src="./assets/ui_mbp/jukebox/{playing ? 'stop' : 'play'}.png" alt="Play/Stop" on:click={onTogglePlay} on:keydown={(e) => { if(e.key === 'Enter') onTogglePlay() }} tabindex="0" />
-      <img src="./assets/ui_mbp/play/next_{selectedIndex === null || selectedIndex === songKeys.length - 1 ? 'i' : 'n'}.png" alt="Next" on:click={onNext} on:keydown={(e) => { if(e.key === 'Enter') onNext() }} tabindex="0" />
-      <img src="./assets/ui_mbp/jukebox/close_n.png" alt="Close" on:click={onClose} on:keydown={(e) => { if(e.key === 'Enter') onClose() }} tabindex="0" />
+    <div class="controls" role="toolbar" aria-label="Jukebox playback controls">
+      <img src="./assets/ui_mbp/play/prev_{selectedIndex === null || selectedIndex === 0 ? 'i' : 'n'}.png" alt="Previous track" title="Play previous track" role="button" on:click={onPrev} on:keydown={(e) => { if(e.key === 'Enter') onPrev() }} tabindex="0" />
+      <img src="./assets/ui_mbp/jukebox/{playing ? 'stop' : 'play'}.png" alt={playing ? 'Stop preview' : 'Play preview'} title={playing ? 'Stop song preview' : 'Play song preview'} role="button" on:click={onTogglePlay} on:keydown={(e) => { if(e.key === 'Enter') onTogglePlay() }} tabindex="0" />
+      <img src="./assets/ui_mbp/play/next_{selectedIndex === null || selectedIndex === songKeys.length - 1 ? 'i' : 'n'}.png" alt="Next track" title="Play next track" role="button" on:click={onNext} on:keydown={(e) => { if(e.key === 'Enter') onNext() }} tabindex="0" />
+      <img src="./assets/ui_mbp/jukebox/close_n.png" alt="Close jukebox" title="Close jukebox" role="button" on:click={onClose} on:keydown={(e) => { if(e.key === 'Enter') onClose() }} tabindex="0" />
     </div>
   </div>
 {/if}

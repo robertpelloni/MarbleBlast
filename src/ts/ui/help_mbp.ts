@@ -1,5 +1,6 @@
 import { ResourceManager } from "../resources";
 import { HelpScreen } from "./help";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
 import HelpUISvelte from "./svelte/HelpUI.svelte";
 

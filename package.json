@@ -1,6 +1,6 @@
 {
 	"name": "marbleblast",
-	"version": "2.6.22",
+	"version": "2.6.23",
 	"description": "A full web port of Marble Blast Gold.",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
@@ -51,5 +51,8 @@
 		"@typescript-eslint/eslint-plugin": "^5.4.0",
 		"@typescript-eslint/parser": "^5.4.0",
 		"eslint": "^8.2.0"
+	},
+	"allowScripts": {
+		"better-sqlite3@11.9.1": true
 	}
 }

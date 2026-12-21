@@ -1,5 +1,3 @@
-import { ResourceManager } from "./resources";
-
 /**
  * Handles WebRTC polling constraints, connection jitter,
  * interpolation, and replay packet smoothing for live Ghost Racing.
@@ -8,8 +6,8 @@ export class LatencyAnalyzer {
 	private pingHistory: number[] = [];
 
 	/** Max latency in milliseconds to allow before we drop ghost frames or snap to position */
-	private jitterThreshold: number = 150;
-	private isPinging: boolean = false;
+	private jitterThreshold = 150;
+	private isPinging = false;
 
 	constructor() {}
 
@@ -53,10 +51,10 @@ export class LatencyAnalyzer {
 	 * server API latency. When a ghost racing match begins, we ping the peer
 	 * via the DataChannel to build a highly accurate interpolation baseline.
 	 */
-	simulatePeerPing(peerId: string) {
-		// Stub: when RTCDataChannel sends 'PING', measure RTT and feed back here
-		// For now we simulate an idealized 40ms P2P connection to verify the smoothing math
-		this.recordPing(40 + (Math.random() * 20 - 10));
+	simulatePeerPing(_peerId: string) {
+		// Deterministic stub until WebRTC lands: when RTCDataChannel sends 'PING', measure RTT and feed back here.
+		// Fixed 40ms keeps replays/smoothing deterministic (no Math.random in the sim path).
+		this.recordPing(40);
 	}
 
 	recordPing(ms: number) {

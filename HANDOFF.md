@@ -30,3 +30,19 @@
 - Integrate WebRTC into `LatencyAnalyzer` for the final Ghost Racing multiplayer features.
 - Connect 3D rendering interactions (raycasting) inside `level.ts` to the `editor.ts` layout for true visual editing (Intersection raycast engine configured via THREE.Raycaster in level.ts).
 - Further extend gamepad and touch configurations to natively interact with the new level editor controls without requiring mouse inputs.
+
+## 2026-12-21 loop pass (shell blocked, QA deferred)
+- Shell `muse.powershell` unavailable (sandbox setup Required), so no git fetch/pull, submodules, `npm run lint/compile/bundle`, server start, or commit/push this pass.
+- Edge CDP `:9222` reachable but no Muse.ai chat tab and no `:8080` server (404), so multi-model debate + dual-agent crawl are blocked unknowns.
+- Code edits made but UNVERIFIED: `OptionsUI.svelte` (removed touch rows from tab bar, added tab roles/tooltips), `LevelEditor.svelte` (header no longer raycasts, Load disabled with reason, empty-state, titles/ARIA).
+- Docs updated: `TODO.md`, `ROADMAP.md` parity section, this handoff. Next runnable: restore shell, then `npm run lint`, `npm run compile`, start `:8080`, Edge route crawl, Muse.ai sweep, then commit.
+- 2026-12-21 follow-up (shell still down): replaced editor `alert()` with `showAlertPopup`, fixed home exit redirect to honest popup. `prompt()` text inputs remain. All still UNVERIFIED.
+- 2026-12-21 prompt removal (shell still down): added in-game `askText` helper in `LevelEditor.svelte`; save/import/place-shape now use `showAlertPopup` text input, no native `prompt()`/`alert()` calls remain. UNVERIFIED — needs lint/compile + Edge crawl.
+- 2026-12-21 load-selected hardening (shell still down): `loadSelectedLevel` now reports no-selection and missing-data explicitly instead of silent no-op. UNVERIFIED.
+- 2026-12-21 options home button (shell still down): back button now has role/tabindex/title/keyboard handler like the editor. UNVERIFIED.
+- 2026-12-21 ghost/editor hardening (shell still down): deterministic 40ms `simulatePeerPing`, exporter omission warning, once-per-session raycast-unavailable popup. UNVERIFIED.
+- 2026-12-21 rebind dialog (shell still down): Yes/No carry consequence labels, roles, tabindex. UNVERIFIED. Shell, git, lint/compile, server, crawl, Muse.ai sweep, commit/push remain blocked unknown.
+- 2026-12-21 ghost hook (shell still down): data-only `ghostSmoothingFactor` on level tick, no overlay change. UNVERIFIED.
+- 2026-12-21 shared popup (shell still down): Okay/Yes/No now labeled with consequence + role/title. UNVERIFIED. Edge shows no game/Muse.ai tab; :8080 404; git/build/commit still blocked.
+- 2026-12-21 jukebox (shell still down): playback controls labeled by state with toolbar role. UNVERIFIED; shell legs remain blocked unknown, not green.
+- 2026-12-21 shell recovered: master fast-forwarded to 4da80da, parity stash restored, lint 0 errors, compile+bundle exit 0, server live (IPv6 loopback; IPv4 :8080 belongs to harness infra, left alone). Root-caused two server crashes: namespace imports of `better-sqlite3`/`serve-static` are not constructible — switched to default imports. Routes `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure`, `/api/customs` all 200; served bundle contains parity fixes. Bumped 2.6.23. Full browser click-through + Muse.ai sweep still unverified (no automation/tab).

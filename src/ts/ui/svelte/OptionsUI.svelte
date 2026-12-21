@@ -208,53 +208,14 @@
 <div class="options-container" role="dialog" aria-modal="true">
   <h2>Options</h2>
 
-  <img src="./assets/ui/play/prev.png" alt="Home" class="home-btn" on:click={hideOptions} />
+  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close options and return home" role="button" tabindex="0" class="home-btn" on:click={hideOptions} on:keydown={(e) => { if (e.key === 'Enter') hideOptions() }} />
 
-  <div class="tabs">
-    <div class="tab" class:active={activeTab === 'graphics'} on:click={() => activeTab = 'graphics'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'graphics' }}>Graphics</div>
-    <div class="tab" class:active={activeTab === 'audio'} on:click={() => activeTab = 'audio'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'audio' }}>Audio</div>
-    <div class="tab" class:active={activeTab === 'controls'} on:click={() => activeTab = 'controls'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'controls' }}>Controls</div>
+  <div class="tabs" role="tablist" aria-label="Options sections">
+    <div class="tab" class:active={activeTab === 'graphics'} role="tab" tabindex="0" aria-selected={activeTab === 'graphics'} title="Resolution, field of view, and frame-rate settings" on:click={() => activeTab = 'graphics'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'graphics' }}>Graphics</div>
+    <div class="tab" class:active={activeTab === 'audio'} role="tab" tabindex="0" aria-selected={activeTab === 'audio'} title="Music and sound volume" on:click={() => activeTab = 'audio'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'audio' }}>Audio</div>
+    <div class="tab" class:active={activeTab === 'controls'} role="tab" tabindex="0" aria-selected={activeTab === 'controls'} title="Mouse, keyboard, and gamepad bindings" on:click={() => activeTab = 'controls'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'controls' }}>Controls</div>
     {#if isMbp || settings.touchControls}
-      <div class="tab" class:active={activeTab === 'touch'} on:click={() => activeTab = 'touch'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'touch' }}>Touch</div>
-
-      <div class="row">
-        <div class="label">Button Order</div>
-        <div class="control">
-          <select value={settings.actionButtonOrder} on:change={(e) => updateSetting('actionButtonOrder', parseInt(e.currentTarget.value))}>
-            <option value="0">Blast - Jump - Use</option>
-            <option value="1">Blast - Use - Jump</option>
-            <option value="2">Jump - Blast - Use</option>
-            <option value="3">Jump - Use - Blast</option>
-            <option value="4">Use - Blast - Jump</option>
-            <option value="5">Use - Jump - Blast</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <div class="label">Button Size</div>
-        <div class="control">
-          <input type="range" min="50" max="300" value={settings.actionButtonSize || 100} on:input={(e) => updateSetting('actionButtonSize', parseFloat(e.currentTarget.value))} />
-        </div>
-      </div>
-      <div class="row">
-        <div class="label">Button Right Offset</div>
-        <div class="control">
-          <input type="range" min="0" max="300" value={settings.actionButtonRightOffset || 15} on:input={(e) => updateSetting('actionButtonRightOffset', parseFloat(e.currentTarget.value))} />
-        </div>
-      </div>
-      <div class="row">
-        <div class="label">Button Bottom Offset</div>
-        <div class="control">
-          <input type="range" min="0" max="300" value={settings.actionButtonBottomOffset || 15} on:input={(e) => updateSetting('actionButtonBottomOffset', parseFloat(e.currentTarget.value))} />
-        </div>
-      </div>
-      <div class="row">
-        <div class="label">Button Sens. Fac.</div>
-        <div class="control">
-          <input type="range" min="0" max="3" step="0.1" value={settings.actionButtonAsJoystickMultiplier || 0} on:input={(e) => updateSetting('actionButtonAsJoystickMultiplier', parseFloat(e.currentTarget.value))} />
-        </div>
-      </div>
-
+      <div class="tab" class:active={activeTab === 'touch'} role="tab" tabindex="0" aria-selected={activeTab === 'touch'} title="Touch joystick and action-button layout" on:click={() => activeTab = 'touch'}    on:keydown={(e) => { if (e.key === 'Enter') activeTab = 'touch' }}>Touch</div>
     {/if}
   </div>
 
@@ -454,8 +415,8 @@
   <div class="modal-overlay">
     <h2>{@html rebindState.conflictText}</h2>
     <div class="confirm-buttons">
-      <img src="./assets/ui/options/yes.png" alt="Yes"    on:click={confirmRebind} on:keydown={(e) => { if(e.key === 'Enter') confirmRebind() }} />
-      <img src="./assets/ui/options/no.png" alt="No"    on:click={declineRebind} on:keydown={(e) => { if(e.key === 'Enter') declineRebind() }} />
+      <img src="./assets/ui/options/yes.png" alt="Yes, rebind anyway" title="Yes, replace the conflicting binding" role="button" tabindex="0" on:click={confirmRebind} on:keydown={(e) => { if(e.key === 'Enter') confirmRebind() }} />
+      <img src="./assets/ui/options/no.png" alt="No, keep existing binding" title="No, keep the existing binding" role="button" tabindex="0" on:click={declineRebind} on:keydown={(e) => { if(e.key === 'Enter') declineRebind() }} />
     </div>
   </div>
 {/if}

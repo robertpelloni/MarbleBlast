@@ -276,7 +276,7 @@ export abstract class ResourceManager {
 	}
 
 	/** Fetches a URL with a timeout (default 10s). Rejects if the timeout is reached. */
-	static fetchWithTimeout(input: RequestInfo, init?: RequestInit, timeout: number = 10000) {
+	static fetchWithTimeout(input: RequestInfo, init?: RequestInit, timeout = 10000) {
 		return new Promise<Response>((resolve, reject) => {
 			const controller = new AbortController();
 			const id = setTimeout(() => controller.abort(), timeout);
