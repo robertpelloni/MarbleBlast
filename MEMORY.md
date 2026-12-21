@@ -14,4 +14,4 @@
   - AudioContext is resumed explicitly on user interaction (`touchstart`, `touchend`, `mousedown`, `keydown`) to fix Safari audio suspensions.
   - Gamepad API checks for `navigator.webkitGetGamepads` and implements an explicit `gamepadconnected` listener, addressing Safari quirks where gamepads might require explicit button presses to register and poll correctly.
 
-Svelte Migration Status: Complete. All major `src/ts/ui` TS files (Level Select, Help, Finish, Pause Jukebox, and Options overrides) have been bridged to .svelte components relying on reactive data-binding.
+Svelte Migration Status: Partial (corrected 2026-12-21 after import audit). Live and browser-verified: `OptionsUI` (options.ts), `HelpUI` (help_mbp.ts). Constructed but unreachable: `LevelEditor` (`editor.show()` has no caller). Orphaned with no importers: `JukeboxUI`, `MenuPopups`, `LevelSelectUI`, `FinishBestTimesUI`, `TouchJoystickOptions` — the running jukebox and popups remain the DOM implementations. Wire or remove per Robert's direction; do not treat the migration as complete.

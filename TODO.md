@@ -21,7 +21,14 @@
 | Options graphics / audio / controls tabs | pass after P0 fix; ARIA tab roles live |
 | Controls full keybinding list (15 rows incl. new Q/PageUp/PageDown) | pass on fresh + backfilled stale profiles |
 | Help screen topics | pass, no errors |
+| Changelog modal open (restored 2.6.21–2.6.24 notes) + close | pass, no errors; badge reads v2.6.24, upgrade popup fires |
+| Pause jukebox (DOM): open list (16 songs), close | pass, no errors |
+| MBG side `?mbg` clean load + home (Platinum switch offered) | pass, no errors |
+| Mid-level `?mbg` navigation race | page wedged once (tab replaced); clean-load path fine — avoid navigating away mid-render in tests |
 | API `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure`, `/api/customs` | all 200 |
+| Editor overlay (`askText`/place-shape) | UNTESTABLE via UI: `editor.show()` has no caller — no entry point ships |
+| Svelte bridges `JukeboxUI`/`MenuPopups`/`LevelSelectUI`/`FinishBestTimesUI`/`TouchJoystickOptions` | ORPHANED: no imports anywhere; live jukebox/popups are the DOM implementations. Edits there are compile-only until wired or removed (Robert's call) |
+| `use2`/`lookUp`/`lookDown` engine consumption | proposed: stored+tracked but `level.ts` reads only `use` — needs `useQueued2`/look handling or the rows stay decorative |
 | Not covered: visual pixel check, finish-screen playthrough, Muse.ai sweep | blocked (no screenshot tool; no verifiable project thread) |
 | Finish-screen playthrough | unknown — not attempted: no visual channel to steer the marble, blind input cannot complete a level |
 | Screenshots (3 captured 2026-12-20, uninspected) | `.agent-browser/tmp/screenshots/screenshot-1797814041679.png`, `screenshot-1797820961082.png`, `screenshot-1797821050339.png` |
