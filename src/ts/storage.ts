@@ -30,7 +30,10 @@ export interface StorageData {
 			"cameraRight": string,
 			"freeLook": string,
 			"restart": string,
-			"blast": string
+			"blast": string,
+			"use2": string,
+			"lookUp": string,
+			"lookDown": string
 		},
 		mouseSensitivity: number,
 		keyboardSensitivity: number,
@@ -113,7 +116,10 @@ const DEFAULT_STORAGE_DATA: StorageData = {
 			"cameraRight": "ArrowRight",
 			"freeLook": "RMB",
 			"restart": "KeyR",
-			"blast": "KeyE"
+			"blast": "KeyE",
+			"use2": "KeyQ",
+			"lookUp": "PageUp",
+			"lookDown": "PageDown"
 		},
 		mouseSensitivity: 0.2,
 		keyboardSensitivity: 0.1,

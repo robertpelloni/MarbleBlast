@@ -19,7 +19,10 @@ export const buttonToDisplayNameMbg: Record<keyof typeof StorageManager.data.set
 	cameraRight: 'Rotate Camera Right',
 	freeLook: 'Free Look',
 	restart: 'Restart',
-	blast: 'Use Blast'
+	blast: 'Use Blast',
+	use2: 'Alt. Use PowerUp',
+	lookUp: 'Look Up',
+	lookDown: 'Look Down'
 };
 export const buttonToDisplayNameMbp: Record<keyof typeof StorageManager.data.settings.gameButtonMapping, string> = {
 	up: 'Move Forward',
@@ -34,7 +37,10 @@ export const buttonToDisplayNameMbp: Record<keyof typeof StorageManager.data.set
 	cameraRight: 'Look Right',
 	freeLook: 'Free Look',
 	restart: 'Respawn',
-	blast: 'Use Blast'
+	blast: 'Use Blast',
+	use2: 'Alt. Use PowerUp',
+	lookUp: 'Look Up',
+	lookDown: 'Look Down'
 };
 
 export abstract class OptionsScreen {
@@ -197,7 +203,9 @@ export abstract class OptionsScreen {
 
 	/** Returns a nice string representation of the key that a button is bound to. */
 	formatKeybinding(button: keyof typeof StorageManager.data.settings.gameButtonMapping) {
-		let str = Util.getKeyForButtonCode(StorageManager.data.settings.gameButtonMapping[button as keyof typeof StorageManager.data.settings.gameButtonMapping]);
+		let code = StorageManager.data.settings.gameButtonMapping[button as keyof typeof StorageManager.data.settings.gameButtonMapping];
+		if (typeof code !== 'string' || !code) return 'None'; // Stale stored mappings may lack newer actions; never throw on render
+		let str = Util.getKeyForButtonCode(code);
 		if (str.startsWith('the')) return str.slice(str.indexOf(' ') + 1, str.lastIndexOf(' ')); // If the string starts with 'the', then it's a mouse button, and we clean it up by only keeping the middle part (dropping 'the' and 'button')
 		else return str;
 	}

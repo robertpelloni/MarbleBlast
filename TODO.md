@@ -9,6 +9,21 @@
 - [x] Implement `storageManager` for custom user input settings on mobile (Currently uses generic constants).
 - [x] Support native `Ogg/Vorbis` for uncompressed audio in older Torque files instead of relying purely on `.wav` conversion.
 
+## E2E route matrix — 2026-12-21 agent-browser vs live :8080 (all passed, zero live errors on fresh profile)
+
+| Surface | Result |
+|---|---|
+| Entry gate (click-to-continue) | pass, mouse click-through works |
+| Home (menu, version badge, links) | pass, no errors |
+| Level select + search `roll` / `zzz-no-such-level` / clear | pass, no errors (filter list itself not asserted) |
+| Level play (load, HUD FPS:60 render loop) | pass, no errors |
+| Pause → resume → exit to select (state kept) | pass, no errors |
+| Options graphics / audio / controls tabs | pass after P0 fix; ARIA tab roles live |
+| Controls full keybinding list (15 rows incl. new Q/PageUp/PageDown) | pass on fresh + backfilled stale profiles |
+| Help screen topics | pass, no errors |
+| API `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure`, `/api/customs` | all 200 |
+| Not covered: visual pixel check, finish-screen playthrough, Muse.ai sweep | blocked (no screenshot tool; no verifiable project thread) |
+
 ## Parity-first UI audit — 2026-12-21 (build-verified; in-browser behavior still unverified)
 - Verified this pass: `npm run lint` 0 errors, `npm run compile` + `npm run bundle` exit 0, server live with `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure`, `/api/customs` all 200, served bundle contains the editor/ghost fixes. No browser-driven click-through (no automation available); Muse.ai sweep not run (no project tab found earlier, Edge fetch now denied).
 - [x] Options touch settings rendered inside tab bar instead of content (fixed in `OptionsUI.svelte`, unverified).
@@ -27,3 +42,5 @@
 - [x] Jukebox controls now labeled with track/play state, roles, and toolbar semantics (unverified).
 - [x] Ghost smoothing wired as data-only hook: `level.ghostSmoothingFactor` refreshes from `LatencyAnalyzer` (no overlay rendering yet, unverified).
 - [ ] Ghost racing overlays in `video_renderer.ts` + WebRTC in `LatencyAnalyzer` still stubs.
+- [ ] Engine consumption for `use2`/`lookUp`/`lookDown`: bindings are stored, tracked, and rebindable, but `level.ts` has no `useQueued2`/look handling yet.
+- [x] Controls tab crash (P0, found live 2026-12-21): `formatKeybinding` threw on unmapped `use2`/`lookUp`/`lookDown`. Fixed with registered defaults + backfill + `None` guards; verified clean on fresh and stale profiles.

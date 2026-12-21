@@ -125,6 +125,7 @@ export abstract class Util {
 
 	/** Get the value of a key for the corresponding button code. For example, KeyA -> A. Respects the user's keyboard layout. */
 	static getKeyForButtonCode(code: string) {
+		if (typeof code !== 'string' || !code) return 'None'; // Unbound or stale mapping value; callers render this as-is
 		outer:
 		if (this.keyboardMap) {
 			let value = this.keyboardMap.get(code);

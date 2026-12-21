@@ -1,3 +1,7 @@
+## 2.6.24
+- Fixed Controls tab crash: registered `use2`/`lookUp`/`lookDown` key mappings with defaults, backfill stale saves, render unmapped keys as "None".
+- Restored 2.6.21–2.6.24 notes to the in-app version history so the home badge tracks releases again.
+
 ## 2.6.23
 - Fixed server startup crash: `better-sqlite3` and `serve-static` default imports (rollup namespace objects are not constructible/callable).
 - Editor is fully in-game UI now: native `prompt()`/`alert()` replaced with popup text input, explicit messages for empty/missing selections.

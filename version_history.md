@@ -1,5 +1,24 @@
 # Version History
 
+## 2.6.24
+- Fixed Controls tab crashing on open: the Options UI listed Alt. Use PowerUp, Look Up, and Look Down, but those actions had no key mappings. The missing mappings are now registered with defaults, stale saved settings are backfilled on load, and unmapped keys render as "None" instead of throwing.
+- The home screen version badge now tracks releases again (2.6.21–2.6.24 notes restored below).
+
+## 2.6.23
+- Fixed server startup crash: `better-sqlite3` and `serve-static` default imports (rollup namespace objects are not constructible/callable).
+- Editor is fully in-game UI now: native `prompt()`/`alert()` replaced with popup text input, explicit messages for empty/missing selections.
+- Parity affordances: labeled home/back buttons, keyboard-accessible tabs and dialogs, jukebox toolbar semantics, ghost smoothing kept as data-only hook.
+
+## 2.6.22
+- Overhauled gamepad support to allow analog stick inputs to trigger digital actions (e.g. mapping right thumbstick up to jump).
+- Initiated multiplayer latency analyzer core for ghost racing networking.
+- Added drag and drop support for loading custom .mis files natively into the browser.
+- Initialized base UI classes and overlay routing for the upcoming Level Editor.
+
+## 2.6.21
+- Synchronized upstream master branch into feature branch and vice-versa.
+- Resolved conflicts inside HANDOFF.md, package.json and audio.ts.
+
 ## 2.6.20
 - Added seamless support for natively loading `.ogg` Vorbis audio in older Torque levels, even when `.wav` paths are requested.
 
