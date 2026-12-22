@@ -43,6 +43,8 @@ export class MbgFinishScreen extends FinishScreen {
 		if (!this.viewReplayButton.hasAttribute('role')) this.viewReplayButton.setAttribute('role', 'button');
 		this.viewReplayButton.addEventListener('keydown', (e: KeyboardEvent) => {
 			if (e.key === 'Enter' || e.key === ' ') {
+				if (this.viewReplayButton.style.pointerEvents === 'none') return;
+				if (this.viewReplayButton.style.display === 'none') return;
 				e.preventDefault();
 				this.onViewReplayButtonClick((e as KeyboardEvent).altKey);
 			}

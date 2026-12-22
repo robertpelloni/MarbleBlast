@@ -1,3 +1,8 @@
+## 2.6.27
+- Hidden-replay keyboard guard: `menu.setupVaryingButton` keydown and the MBG finish screen now ignore hidden view-replay (`display === 'none'`), matching mouse/touch and the gamepad guard.
+- Honest surfaces: unsupported drag-dropped files get an explicit popup (older-Torque parse limits named); latency header now states data-only ghost hook with no WebRTC/peer/overlay.
+- Verified this pass: lint 0 errors, compile + bundle exit 0, live `[::1]:8080` `/`, `/api/ping`, `/api/version_history`, `/api/customs`, `/api/directory_structure` all 200, Edge route crawl clean, bundle contains new strings.
+
 ## 2.6.26
 - Finish-screen gamepad parity: gamepad replay shortcut stays silent when view-replay is hidden on invalid replays (matches visible surface, MBG + MBP).
 - Level Editor keyboard parity: Enter/Space from inner buttons, selects, inputs, or links no longer double-fires a raycast dispatch (backdrop/header keyboard dispatch preserved).

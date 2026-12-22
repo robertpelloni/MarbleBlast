@@ -557,6 +557,7 @@ window.addEventListener('drop', async (e) => {
 
 	let files = Array.from(e.dataTransfer.files);
 	let importedAssets: string[] = [];
+	let unsupportedFiles: string[] = [];
 	let misFileToLoad: File = null;
 
 	const supportedAssetExtensions = ['.dts', '.dif', '.png', '.jpg', '.jpeg', '.wav', '.ogg', '.dml', '.gui'];
@@ -584,11 +585,16 @@ window.addEventListener('drop', async (e) => {
 			}
 		} else {
 			console.warn(`Unsupported file format dropped: ${file.name}`);
+			unsupportedFiles.push(file.name);
 		}
 	}
 
 	if (importedAssets.length > 0 && state && state.menu) {
 		state.menu.showAlertPopup("Custom Assets Loaded", `Successfully imported ${importedAssets.length} asset(s):<br>` + importedAssets.join('<br>'));
+	}
+
+	if (unsupportedFiles.length > 0 && state && state.menu) {
+		state.menu.showAlertPopup("Unsupported Files", `Skipped ${unsupportedFiles.length} unsupported file(s):<br>` + unsupportedFiles.join('<br>'));
 	}
 
 	if (misFileToLoad) {
@@ -635,7 +641,7 @@ window.addEventListener('drop', async (e) => {
 		} catch (err) {
 			console.error("Error parsing dropped mission file", err);
 			if (state && state.menu) {
-				state.menu.showAlertPopup("Error", "Could not parse mission file: " + misFileToLoad.name);
+				state.menu.showAlertPopup("Error", "Could not parse mission file: " + misFileToLoad.name + ". Older Torque versions may be unsupported.");
 			}
 		}
 	}

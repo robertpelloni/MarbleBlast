@@ -74,6 +74,7 @@ export abstract class Menu {
 		element.addEventListener('keydown', (e: KeyboardEvent) => {
 			if (e.key === 'Enter' || e.key === ' ') {
 				if (element.style.pointerEvents === 'none') return;
+				if (element.style.display === 'none') return;
 				e.preventDefault();
 				onclick?.({ button: 0 } as MouseEvent);
 			}

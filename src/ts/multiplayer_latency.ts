@@ -1,6 +1,6 @@
 /**
- * Handles WebRTC polling constraints, connection jitter,
- * interpolation, and replay packet smoothing for live Ghost Racing.
+ * WIP data-only Ghost Racing latency hook: server ping + smoothing factor only.
+ * No WebRTC, no peer connection, no ghost overlay yet.
  */
 export class LatencyAnalyzer {
 	private pingHistory: number[] = [];
@@ -47,9 +47,9 @@ export class LatencyAnalyzer {
 	}
 
 	/**
-	 * Tracks WebRTC peer-to-peer data channel latency, which can differ from
-	 * server API latency. When a ghost racing match begins, we ping the peer
-	 * via the DataChannel to build a highly accurate interpolation baseline.
+	 * Planned WebRTC peer-to-peer data channel latency hook (not implemented).
+	 * When ghost racing lands, the peer would be pinged via the DataChannel
+	 * to build an interpolation baseline separate from server API latency.
 	 */
 	simulatePeerPing(_peerId: string) {
 		// Deterministic stub until WebRTC lands: when RTCDataChannel sends 'PING', measure RTT and feed back here.

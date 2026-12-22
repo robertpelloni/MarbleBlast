@@ -1,5 +1,10 @@
 # Version History
 
+## 2.6.27
+- Hidden-replay keyboard guard: keyboard can no longer fire hidden view-replay (matches mouse/touch/gamepad).
+- Honest surfaces: unsupported dropped files named in a popup; ghost latency hook labeled data-only, no WebRTC yet.
+- Verified: lint 0 errors, compile + bundle exit 0, all 200 on `/`, `/api/ping`, `/api/version_history`, `/api/customs`, `/api/directory_structure`.
+
 ## 2.6.26
 - Finish-screen gamepad parity: gamepad replay shortcut stays silent when view-replay is hidden on invalid replays (matches visible surface, MBG + MBP).
 - Level Editor keyboard parity: Enter/Space from inner buttons, selects, inputs, or links no longer double-fires a raycast dispatch.
