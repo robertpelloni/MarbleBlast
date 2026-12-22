@@ -209,8 +209,11 @@ export abstract class FinishScreen {
 			// Check for buttons
 			if (isPressedByGamepad('use') && getPressedFlag('use')) {
 				resetPressedFlag('use');
-				this.viewReplayButton.click();
-				mainAudioManager.play('buttonpress.wav');
+				// Match the visible surface: view-replay is hidden when the replay is invalid, so gamepad must not fire it.
+				if (state.level && !state.level.replay.isInvalid) {
+					this.viewReplayButton.click();
+					mainAudioManager.play('buttonpress.wav');
+				}
 			}
 			if (isPressedByGamepad('jump') && getPressedFlag('jump')) {
 				resetPressedFlag('jump');

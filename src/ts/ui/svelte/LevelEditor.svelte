@@ -181,7 +181,7 @@
 </style>
 
 {#if visible}
-<div class="editor-container" title="Level editor — object picking is not available yet; placement and export below still work" on:click={(e) => dispatch('clickRaycast', e)}    on:keydown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dispatch('clickRaycast', e); } }}>
+<div class="editor-container" title="Level editor — object picking is not available yet; placement and export below still work" on:click={(e) => dispatch('clickRaycast', e)}    on:keydown={(e) => { if(e.key !== 'Enter' && e.key !== ' ') return; if (e.target && e.target.closest && e.target.closest('button,select,input,textarea,a,[role="button"]')) return; e.preventDefault(); dispatch('clickRaycast', e); }}>
   <h1 class="header" on:click|stopPropagation role="presentation" tabindex="-1">Level Editor (WIP)</h1>
   <p class="header-hint" on:click|stopPropagation role="note">Object picking needs the custom-renderer raycaster and is not available yet. Placement and export below still work.</p>
 

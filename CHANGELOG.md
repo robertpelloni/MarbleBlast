@@ -1,3 +1,8 @@
+## 2.6.26
+- Finish-screen gamepad parity: gamepad replay shortcut stays silent when view-replay is hidden on invalid replays (matches visible surface, MBG + MBP).
+- Level Editor keyboard parity: Enter/Space from inner buttons, selects, inputs, or links no longer double-fires a raycast dispatch (backdrop/header keyboard dispatch preserved).
+- Verified this pass: lint 0 errors, compile + bundle exit 0, live `[::1]:8080` `/`, `/api/ping`, `/api/version_history`, `/api/customs`, `/api/directory_structure` all 200 (`directory_structure` timeout resolved).
+
 ## 2.6.25
 - Disabled buttons stay disabled for keyboard: `menu.setupVaryingButton` keydown now respects `pointerEvents === 'none'` like mouse/touch.
 - Editor export/save honesty: `LevelEditor` export and save now report omitted non-TSStatic shape counts instead of silent success.
