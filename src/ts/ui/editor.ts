@@ -72,6 +72,13 @@ export class LevelEditor {
 
 	selectObject(obj: any) {
 		console.log("Selected object in editor:", obj);
+		// Honest stub: no tools panel yet, so surface the selection instead of a silent console-only no-op.
+		try {
+			const name = (obj && (obj.name || obj.shapeName || obj.datablock)) || "Unknown";
+			if (state && state.menu) void state.menu.showAlertPopup("Editor Selection", "Selected: " + name + ". Properties editing is not available yet.");
+		} catch {
+			// Menu/popup unavailable (early init): console log above preserves the diagnostic.
+		}
 		// Future: Populate object properties in the tools panel
 	}
 
