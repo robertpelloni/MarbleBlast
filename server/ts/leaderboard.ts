@@ -373,12 +373,14 @@ export const getWorldRecordReplay = async (res: http.ServerResponse, urlObject: 
 	if (!missionExists) {
 		res.writeHead(400);
 		res.end();
+		return;
 	}
 
 	let row = shared.getTopScoreWrecStatement.get(missionPath) as { wrec: Buffer };
-	if (!row) {
+	if (!row || !row.wrec) {
 		res.writeHead(400);
 		res.end('400');
+		return;
 	}
 
 	let buffer = row.wrec;

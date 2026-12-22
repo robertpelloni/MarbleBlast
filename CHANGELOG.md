@@ -1,3 +1,7 @@
+## 2.6.28
+- Fixed world-record replay crash: unknown `missionPath` no longer sends two responses (`ERR_HTTP_HEADERS_SENT`), which could wedge the connection; missing replays now return a single clean 400.
+- Verified this pass: lint 0 errors, compile + bundle exit 0, live APIs all 200 on `/`, `/api/ping`, `/api/version_history`, `/api/directory_structure(_mbp)`, `/api/customs`, `/api/sheet`, `/api/scores`, `/api/submit`, `/api/error`, `/api/activity`, `/api/marbleland_scores`; replay guard 400 with empty server stderr.
+
 ## 2.6.27
 - Hidden-replay keyboard guard: `menu.setupVaryingButton` keydown and the MBG finish screen now ignore hidden view-replay (`display === 'none'`), matching mouse/touch and the gamepad guard.
 - Honest surfaces: unsupported drag-dropped files get an explicit popup (older-Torque parse limits named); latency header now states data-only ghost hook with no WebRTC/peer/overlay.

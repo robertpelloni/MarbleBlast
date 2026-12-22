@@ -1,5 +1,9 @@
 # Version History
 
+## 2.6.28
+- Fixed world-record replay crash on unknown `missionPath` (double response); missing replays now return a single clean 400.
+- Verified: lint 0 errors, compile + bundle exit 0, all live APIs 200, replay guard 400 with clean server stderr.
+
 ## 2.6.27
 - Hidden-replay keyboard guard: keyboard can no longer fire hidden view-replay (matches mouse/touch/gamepad).
 - Honest surfaces: unsupported dropped files named in a popup; ghost latency hook labeled data-only, no WebRTC yet.
