@@ -1,5 +1,10 @@
 # Version History
 
+## 2.6.29
+- Fixed two live 404s: Svelte Options/Level Editor back-home buttons now use the shipped `prev_n.png` asset.
+- Hardened `POST /api/error`: malformed reports return 400 instead of 500; real client shape still 200.
+- Verified: lint 0 errors, compile + bundle exit 0, live browser crawl with zero console/page errors and zero failed requests, API matrix green, clean server stderr.
+
 ## 2.6.28
 - Fixed world-record replay crash on unknown `missionPath` (double response); missing replays now return a single clean 400.
 - Verified: lint 0 errors, compile + bundle exit 0, all live APIs 200, replay guard 400 with clean server stderr.

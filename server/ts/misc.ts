@@ -56,6 +56,12 @@ export const logUserError = async (res: http.ServerResponse, body: string) => {
 		}[]
 	} = JSON.parse(body);
 
+	if (!data || !Array.isArray(data.errors)) {
+		res.writeHead(400);
+		res.end();
+		return;
+	}
+
 	let str = "";
 
 	// Add the date

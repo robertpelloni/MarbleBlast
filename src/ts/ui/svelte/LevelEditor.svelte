@@ -185,7 +185,7 @@
   <h1 class="header" on:click|stopPropagation role="presentation" tabindex="-1">Level Editor (WIP)</h1>
   <p class="header-hint" on:click|stopPropagation role="note">Object picking needs the custom-renderer raycaster and is not available yet. Placement and export below still work.</p>
 
-  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close editor and return home" role="button" tabindex="0" class="home-btn" on:click|stopPropagation={hideEditor}    on:keydown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideEditor(); } }} />
+  <img src="./assets/ui/play/prev_n.png" alt="Back to home" title="Close editor and return home" role="button" tabindex="0" class="home-btn" on:click|stopPropagation={hideEditor}    on:keydown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideEditor(); } }} />
 
   <div class="tools-panel" on:click|stopPropagation role="region" aria-label="Saved levels and imports" tabindex="-1">
     <h3>Saved Levels</h3>

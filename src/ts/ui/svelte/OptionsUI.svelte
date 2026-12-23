@@ -208,7 +208,7 @@
 <div class="options-container" role="dialog" aria-modal="true">
   <h2>Options</h2>
 
-  <img src="./assets/ui/play/prev.png" alt="Back to home" title="Close options and return home" role="button" tabindex="0" class="home-btn" on:click={hideOptions} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideOptions(); } }} />
+  <img src="./assets/ui/play/prev_n.png" alt="Back to home" title="Close options and return home" role="button" tabindex="0" class="home-btn" on:click={hideOptions} on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hideOptions(); } }} />
 
   <div class="tabs" role="tablist" aria-label="Options sections">
     <div class="tab" class:active={activeTab === 'graphics'} role="tab" tabindex="0" aria-selected={activeTab === 'graphics'} title="Resolution, field of view, and frame-rate settings" aria-label="Graphics options" on:click={() => activeTab = 'graphics'}    on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activeTab = 'graphics'; } }}>Graphics</div>
